@@ -82,6 +82,7 @@
   }
 
   .dame-mark-gradient > span,
+  .dame-mark-gradient > div,
   .dame-mark {
     display: inline-flex;
     align-items: center;
@@ -421,6 +422,36 @@
     font-size: 0.95rem;
     background: var(--dame-ink);
     color: #ffffff;
+  }
+
+  /* Client / candidate portal surfaces */
+  .dame-portal-card {
+    background: #ffffff;
+    border-radius: 1rem;
+    padding: 1rem;
+    box-shadow: 0 8px 24px rgba(20, 24, 29, 0.06);
+  }
+
+  .dame-portal-action {
+    display: block;
+    background: #ffffff;
+    border-radius: 1rem;
+    padding: 1rem;
+    box-shadow: 0 8px 24px rgba(20, 24, 29, 0.06);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+
+  .dame-portal-action:active {
+    transform: scale(0.97);
+  }
+
+  .dame-icon-chip {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 0.85rem;
+    background: #f0f2f5;
+    flex-shrink: 0;
   }
 
   .sr-only {

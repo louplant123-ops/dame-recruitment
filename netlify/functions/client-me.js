@@ -70,7 +70,10 @@ exports.handler = async (event) => {
     try {
       const res = await db.query(
         `SELECT COUNT(*) FROM timesheets
-          WHERE client_id = $1 AND status = 'submitted'`,
+          WHERE client_id = $1
+            AND status = 'submitted'
+            AND submitted_by = 'consultant'
+            AND COALESCE(total_hours, 0) > 0`,
         [clientId]
       );
       pendingTimesheets = parseInt(res.rows[0]?.count || '0', 10);

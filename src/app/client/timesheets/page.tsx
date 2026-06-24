@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useClientAuth, clientFetch } from '@/hooks/useClientAuth'
 import ClientPortalShell from '../ClientPortalShell'
+import { formatPortalDate, parsePortalDate } from '@/lib/portalDates'
 
 interface Entry {
   id: string
@@ -20,6 +21,7 @@ interface Timesheet {
   id: string
   week_ending_date: string
   status: string
+  submitted_by?: string | null
   total_hours: number
   total_workers: number
   submitted_at: string
@@ -28,11 +30,34 @@ interface Timesheet {
   entries: Entry[]
 }
 
-const TS_STATUS: Record<string, { label: string; bg: string; text: string }> = {
-  submitted: { label: 'Awaiting approval', bg: 'bg-yellow-50', text: 'text-yellow-700' },
-  approved:  { label: 'Approved',          bg: 'bg-green-50',  text: 'text-green-700' },
-  rejected:  { label: 'Rejected',          bg: 'bg-red-50',    text: 'text-red-600'   },
-  draft:     { label: 'Draft',             bg: 'bg-gray-100',  text: 'text-gray-500'  },
+function isPendingApproval(ts: Timesheet) {
+  return (
+    ts.status === 'submitted'
+    && ts.submitted_by === 'consultant'
+    && Number(ts.total_hours || 0) > 0
+  )
+}
+
+function statusLabel(ts: Timesheet) {
+  if (isPendingApproval(ts)) {
+    return { label: 'Awaiting your approval', bg: 'bg-yellow-50', text: 'text-yellow-700' }
+  }
+  if (ts.status === 'submitted') {
+    return { label: 'With your consultant', bg: 'bg-blue-50', text: 'text-blue-700' }
+  }
+  if (ts.status === 'approved') {
+    return { label: 'Approved', bg: 'bg-green-50', text: 'text-green-700' }
+  }
+  if (ts.status === 'rejected') {
+    return { label: 'Rejected', bg: 'bg-red-50', text: 'text-red-600' }
+  }
+  if (ts.status === 'invoiced') {
+    return { label: 'Invoiced', bg: 'bg-purple-50', text: 'text-purple-700' }
+  }
+  if (ts.status === 'paid') {
+    return { label: 'Paid', bg: 'bg-emerald-50', text: 'text-emerald-700' }
+  }
+  return { label: ts.status, bg: 'bg-gray-100', text: 'text-gray-500' }
 }
 
 export default function TimesheetsPage() {
@@ -42,7 +67,7 @@ export default function TimesheetsPage() {
   const [expanded, setExpanded] = useState<string | null>(null)
   const [actionLoading, setActionLoading] = useState<string | null>(null)
   const [toast, setToast] = useState<{ msg: string; ok: boolean } | null>(null)
-  const [tab, setTab] = useState<'pending' | 'all'>('pending')
+  const [tab, setTab] = useState<'pending' | 'all'>('all')
 
   useEffect(() => {
     if (!client) return
@@ -80,7 +105,7 @@ export default function TimesheetsPage() {
 
   if (loading) return null
 
-  const pending = timesheets.filter(ts => ts.status === 'submitted')
+  const pending = timesheets.filter(isPendingApproval)
   const visible = tab === 'pending' ? pending : timesheets
 
   return (
@@ -103,7 +128,7 @@ export default function TimesheetsPage() {
         <div className="flex items-end justify-between">
           <div>
             <h2 className="font-heading font-bold text-[22px] text-charcoal border-l-2 border-primary-red pl-3">Timesheets</h2>
-            <p className="text-sm text-gray-400 mt-0.5">Review and approve</p>
+            <p className="text-sm text-gray-400 mt-0.5">Review agency timesheets for your workers</p>
           </div>
           {pending.length > 0 && (
             <span className="bg-yellow-50 text-yellow-700 text-xs font-bold px-2.5 py-1 rounded-full mb-0.5">
@@ -112,7 +137,6 @@ export default function TimesheetsPage() {
           )}
         </div>
 
-        {/* Tabs */}
         <div className="dame-portal-card flex p-1 gap-1">
           {([['pending', 'Pending'] , ['all', 'All']] as const).map(([val, label]) => (
             <button key={val} onClick={() => setTab(val)}
@@ -133,17 +157,19 @@ export default function TimesheetsPage() {
               {tab === 'pending' ? 'No timesheets awaiting approval' : 'No timesheets yet'}
             </p>
             <p className="text-gray-400 text-xs mt-1">
-              {tab === 'pending' ? "You're all caught up." : 'Timesheets appear once your consultant submits them.'}
+              {tab === 'pending'
+                ? "You're all caught up. Self-submitted timesheets appear under All."
+                : 'Submitted timesheets appear here once hours have been recorded.'}
             </p>
           </div>
         ) : (
           <div className="space-y-3">
             {visible.map(ts => {
               const isOpen = expanded === ts.id
-              const cfg = TS_STATUS[ts.status] || TS_STATUS.draft
-              const weekEnd = new Date(ts.week_ending_date + 'T00:00:00')
+              const cfg = statusLabel(ts)
+              const weekEnd = parsePortalDate(ts.week_ending_date)
               const totalCost = ts.entries.reduce((sum, e) =>
-                sum + (e.hours_worked * (e.charge_rate || 0)), 0)
+                sum + (Number(e.hours_worked || 0) * (e.charge_rate || 0)), 0)
 
               return (
                 <div key={ts.id} className="dame-portal-card overflow-hidden p-0">
@@ -151,20 +177,21 @@ export default function TimesheetsPage() {
                     onClick={() => setExpanded(isOpen ? null : ts.id)}
                     className="w-full px-4 py-3.5 flex items-start gap-3 text-left"
                   >
-                    {/* Week date column */}
                     <div className="w-12 flex-shrink-0 flex flex-col items-center bg-[#F0F2F5]
                       rounded-xl py-2 px-1">
                       <span className="text-[10px] font-bold text-gray-400 uppercase">
-                        {weekEnd.toLocaleDateString('en-GB', { month: 'short' })}
+                        {weekEnd
+                          ? formatPortalDate(ts.week_ending_date, { month: 'short' })
+                          : '—'}
                       </span>
                       <span className="text-xl font-heading font-bold text-charcoal leading-tight">
-                        {weekEnd.getDate()}
+                        {weekEnd ? weekEnd.getDate() : '—'}
                       </span>
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center justify-between gap-2">
                         <p className="font-semibold text-charcoal text-sm">
-                          Week ending {weekEnd.toLocaleDateString('en-GB', { day: 'numeric', month: 'short' })}
+                          Week ending {formatPortalDate(ts.week_ending_date, { day: 'numeric', month: 'short' })}
                         </p>
                         <span className={`flex-shrink-0 text-[10px] font-bold uppercase tracking-wide
                           px-2 py-0.5 rounded-full ${cfg.bg} ${cfg.text}`}>
@@ -173,7 +200,7 @@ export default function TimesheetsPage() {
                       </div>
                       <p className="text-xs text-gray-400 mt-0.5">
                         {ts.total_workers} worker{ts.total_workers !== 1 ? 's' : ''}
-                        {' · '}{ts.total_hours}h
+                        {' · '}{Number(ts.total_hours || 0)}h
                         {totalCost > 0 && ` · £${totalCost.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`}
                       </p>
                     </div>
@@ -194,16 +221,16 @@ export default function TimesheetsPage() {
                               <div>
                                 <p className="text-xs font-semibold text-charcoal">{e.worker_name}</p>
                                 <p className="text-[11px] text-gray-400">
-                                  {new Date(e.date + 'T00:00:00').toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' })}
+                                  {formatPortalDate(e.date, { weekday: 'short', day: 'numeric', month: 'short' })}
                                   {e.hours_worked ? ` · ${e.hours_worked}h` : ''}
                                   {e.overtime_hours ? ` (${e.overtime_hours}h OT)` : ''}
                                 </p>
                               </div>
-                              {e.charge_rate && (
+                              {e.charge_rate ? (
                                 <p className="text-xs font-semibold text-charcoal">
-                                  £{(e.hours_worked * e.charge_rate).toFixed(2)}
+                                  £{(Number(e.hours_worked || 0) * e.charge_rate).toFixed(2)}
                                 </p>
-                              )}
+                              ) : null}
                             </div>
                           ))}
                           {ts.entries.length > 10 && (
@@ -216,7 +243,7 @@ export default function TimesheetsPage() {
                         <p className="text-xs text-gray-400 text-center py-2">No entries available.</p>
                       )}
 
-                      {ts.status === 'submitted' && (
+                      {isPendingApproval(ts) && (
                         <div className="flex gap-2 pt-2">
                           <button
                             onClick={() => respond(ts.id, 'approve')}
@@ -248,4 +275,3 @@ export default function TimesheetsPage() {
     </ClientPortalShell>
   )
 }
-

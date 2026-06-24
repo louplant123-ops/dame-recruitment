@@ -1,4 +1,5 @@
 const { getDbClient } = require('./db');
+const { removeDuplicateTimesheetsForWeek } = require('./timesheet-portal-utils');
 
 const RAILWAY_URL = process.env.RAILWAY_BACKEND_URL || 'https://damedesk-production.up.railway.app';
 const SERVER_API_KEY = process.env.SERVER_API_KEY || '';
@@ -140,7 +141,21 @@ async function storeTimesheetInDatabase(timesheetData) {
         }
       }
     } else {
-      const duplicateResult = await client.query(
+      const draftResult = await client.query(
+        `SELECT id, client_id, week_ending_date, status, submitted_at, submitted_by, total_hours
+         FROM timesheets
+         WHERE client_id = $1
+           AND week_ending_date::date = $2::date
+           AND status = 'draft'
+         ORDER BY created_at DESC NULLS LAST
+         LIMIT 1`,
+        [timesheetData.clientId, timesheetData.weekEnding]
+      );
+      if (draftResult.rows.length > 0) {
+        timesheetId = draftResult.rows[0].id;
+        existingTimesheet = draftResult.rows[0];
+      } else {
+        const duplicateResult = await client.query(
         `SELECT id, status, submitted_at
          FROM timesheets
          WHERE client_id = $1
@@ -150,14 +165,15 @@ async function storeTimesheetInDatabase(timesheetData) {
          LIMIT 1`,
         [timesheetData.clientId, timesheetData.weekEnding]
       );
-      if (duplicateResult.rows.length > 0) {
-        const dup = duplicateResult.rows[0];
-        return {
-          duplicate: true,
-          timesheetId: dup.id,
-          submittedAt: dup.submitted_at,
-          status: dup.status,
-        };
+        if (duplicateResult.rows.length > 0) {
+          const dup = duplicateResult.rows[0];
+          return {
+            duplicate: true,
+            timesheetId: dup.id,
+            submittedAt: dup.submitted_at,
+            status: dup.status,
+          };
+        }
       }
     }
 
@@ -265,6 +281,13 @@ async function storeTimesheetInDatabase(timesheetData) {
       totalHours: timesheetData.totals.totalHours,
       workerCount: timesheetData.workers.length,
     });
+
+    await removeDuplicateTimesheetsForWeek(
+      client,
+      timesheetData.clientId,
+      timesheetData.weekEnding,
+      timesheetId
+    );
 
     const submittedAtResult = await client.query(
       `SELECT submitted_at FROM timesheets WHERE id = $1`,
