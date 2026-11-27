@@ -4,11 +4,11 @@ import LazySection from '@/components/LazySection'
 
 export const metadata: Metadata = {
   title: 'East Midlands Recruitment Specialists | Dame Recruitment',
-  description: 'Permanent and temporary recruitment for warehousing, manufacturing & engineering. Same-day shortlists, honest job descriptions, guaranteed placements across Leicester, Nottingham, Derby.',
-  keywords: ['recruitment', 'East Midlands', 'permanent jobs', 'warehouse jobs', 'manufacturing jobs', 'engineering jobs', 'Leicester', 'Nottingham', 'Derby', 'temp agency', 'permanent recruitment', 'career opportunities'],
+  description: 'Permanent recruitment for manufacturing, engineering & production across the East Midlands. Fast shortlists, honest job descriptions, placements that last — Leicester, Nottingham, Derby.',
+  keywords: ['recruitment', 'East Midlands', 'permanent jobs', 'manufacturing jobs', 'engineering jobs', 'production jobs', 'Leicester', 'Nottingham', 'Derby', 'permanent recruitment', 'career opportunities'],
   openGraph: {
     title: 'Dame Recruitment - Staff that show up. Results that count.',
-    description: 'East Midlands recruitment specialists delivering reliable temps and permanent hires when you need them most.',
+    description: 'East Midlands permanent recruitment specialists delivering hires who stay.',
     url: 'https://damerecruitment.co.uk',
     siteName: 'Dame Recruitment',
     type: 'website',
@@ -39,7 +39,7 @@ export default function HomePage() {
             
             {/* Sub-headline */}
             <p className="text-body-lg font-body mb-16 max-w-prose mx-auto" style={{ color: '#E8E8E8' }}>
-              Permanent hires &amp; temporary staff — reliable people, fast.
+              Permanent hires for manufacturing &amp; engineering — the right people, first time.
             </p>
             
             {/* CTAs */}
@@ -70,7 +70,7 @@ export default function HomePage() {
                 <div className="hidden sm:block w-px h-4 bg-white/20"></div>
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-accent-blue rounded-full animate-pulse-subtle" style={{ animationDelay: '1s' }}></div>
-                  <span>Temp-to-perm pathways</span>
+                  <span>90-day placement guarantee</span>
                 </div>
               </div>
             </div>
@@ -119,8 +119,8 @@ export default function HomePage() {
                     <div className="w-3 h-3 bg-white rounded-full"></div>
                   </div>
                   <div>
-                    <h3 className="text-h3 font-heading font-semibold text-charcoal mb-2">No-show protection</h3>
-                    <p className="text-body font-body text-charcoal/70">Our three-step vetting process means reliable attendance and fewer Monday morning surprises.</p>
+                    <h3 className="text-h3 font-heading font-semibold text-charcoal mb-2">Vetted, not just sent</h3>
+                    <p className="text-body font-body text-charcoal/70">Every candidate is interviewed and reference-checked before they reach your shortlist — so interviews don&apos;t waste your time.</p>
                   </div>
                 </div>
                 
@@ -129,8 +129,8 @@ export default function HomePage() {
                     <div className="w-3 h-3 bg-white rounded-full"></div>
                   </div>
                   <div>
-                    <h3 className="text-h3 font-heading font-semibold text-charcoal mb-2">Backup talent ready</h3>
-                    <p className="text-body font-body text-charcoal/70">Pre-vetted replacements on standby for last-minute changes or unexpected absences.</p>
+                    <h3 className="text-h3 font-heading font-semibold text-charcoal mb-2">Placements that stick</h3>
+                    <p className="text-body font-body text-charcoal/70">We stay involved through the notice period and beyond day one — backed by a 90-day placement guarantee.</p>
                   </div>
                 </div>
                 
@@ -140,7 +140,7 @@ export default function HomePage() {
                   </div>
                   <div>
                     <h3 className="text-h3 font-heading font-semibold text-charcoal mb-2">Transparent fees</h3>
-                    <p className="text-body font-body text-charcoal/70">Clear rates for temps, fair fees for perm. No hidden charges, no complicated contracts.</p>
+                    <p className="text-body font-body text-charcoal/70">Fair fees agreed up front. No hidden charges, no complicated contracts.</p>
                   </div>
                 </div>
               </div>
@@ -158,7 +158,7 @@ export default function HomePage() {
                   </div>
                   <div>
                     <h3 className="text-h3 font-heading font-semibold text-charcoal mb-2">Real opportunities</h3>
-                    <p className="text-body font-body text-charcoal/70">From temp shifts to career moves. Weekly pay when you need it, permanent pathways when you&apos;re ready.</p>
+                    <p className="text-body font-body text-charcoal/70">Permanent roles with employers who invest in their people — matched to your skills and where you want your career to go.</p>
                   </div>
                 </div>
                 
@@ -187,8 +187,8 @@ export default function HomePage() {
                     <div className="w-3 h-3 bg-white rounded-full"></div>
                   </div>
                   <div>
-                    <h3 className="text-h3 font-heading font-semibold text-charcoal mb-2">Temp-to-perm pathway</h3>
-                    <p className="text-body font-body text-charcoal/70">Prove yourself in temporary roles and convert to permanent positions with employers you like.</p>
+                    <h3 className="text-h3 font-heading font-semibold text-charcoal mb-2">Support through to day one</h3>
+                    <p className="text-body font-body text-charcoal/70">We stay in touch through your notice period and after you start — so the move actually sticks.</p>
                   </div>
                 </div>
               </div>

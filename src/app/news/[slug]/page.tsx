@@ -45,8 +45,8 @@ const blogPosts: BlogPost[] = [
       <h3>2. Pre-Start Engagement</h3>
       <p>We maintain regular contact with candidates between offer acceptance and start date, including welcome calls and practical support with transport arrangements.</p>
       
-      <h3>3. Try-Before-You-Buy</h3>
-      <p>Our trial shifts allow candidates to experience the role firsthand before committing, significantly improving retention rates.</p>
+      <h3>3. Notice-Period Engagement</h3>
+      <p>Most perm fall-throughs happen during the notice period. We keep candidates warm through it — checking in on counter-offers, doubts and logistics before they become no-shows.</p>
       
       <h2>The Results</h2>
       <p>Manufacturers working with Dame Recruitment see:</p>

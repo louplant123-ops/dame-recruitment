@@ -20,14 +20,14 @@ export function generateMetadata({ params }: { params: { city: string } }): Meta
     return { title: 'Location Not Found' }
   }
   const title = `Recruitment Agency in ${location.city} | Dame Recruitment`
-  const description = `Temporary and permanent recruitment in ${location.city}, ${location.county}. Warehouse, manufacturing, engineering and driving staff from a local team. Fast shortlists and reliable people.`
+  const description = `Permanent recruitment in ${location.city}, ${location.county}. Warehouse, manufacturing, engineering and driving staff from a local team. Fast shortlists and reliable people.`
   return {
     title: `Recruitment Agency in ${location.city}`,
     description,
     keywords: [
       `recruitment agency ${location.city}`,
       `recruitment ${location.city}`,
-      `temp agency ${location.city}`,
+      `permanent recruitment ${location.city}`,
       `warehouse jobs ${location.city}`,
       `${location.city} recruitment`,
       location.county,
@@ -99,7 +99,7 @@ export default function LocationPage({ params }: { params: { city: string } }) {
               <div className="mt-8 grid sm:grid-cols-2 gap-4">
                 {[
                   'Reliable, vetted local candidates',
-                  'Same-day and next-day temp cover',
+                  'Shortlists in days, not weeks',
                   'Right-to-Work checks as standard',
                   '90-day guarantee on permanent hires',
                 ].map((point) => (

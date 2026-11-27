@@ -39,15 +39,6 @@ const blogPosts = [
     category: 'Market Insights',
     readTime: '7 min read',
   },
-  {
-    id: 3,
-    title: 'Weekly Pay vs Monthly Pay: What Candidates Prefer',
-    slug: 'weekly-pay-vs-monthly-pay-candidates',
-    excerpt: 'Understanding payment preferences in temporary and permanent roles, and how it affects recruitment success.',
-    publishedAt: '2024-01-05',
-    category: 'Industry Trends',
-    readTime: '4 min read',
-  },
 ]
 
 const formatDate = (iso: string) =>

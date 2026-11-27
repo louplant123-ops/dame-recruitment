@@ -20,7 +20,7 @@ export function generateMetadata({ params }: { params: { sector: string } }): Me
     return { title: 'Sector Not Found' }
   }
   const title = `${sector.keyword} Recruitment in the East Midlands | Dame Recruitment`
-  const description = `${sector.intro} Temporary and permanent ${sector.name.toLowerCase()} recruitment across Leicester, Nottingham, Derby, Coventry and Northampton.`
+  const description = `${sector.intro} Permanent ${sector.name.toLowerCase()} recruitment across Leicester, Nottingham, Derby, Coventry and Northampton.`
   return {
     title: `${sector.keyword} Recruitment`,
     description,
@@ -93,7 +93,7 @@ export default function SectorPage({ params }: { params: { sector: string } }) {
                 {[
                   'Vetted, reference-checked candidates',
                   'Realistic job previews before placement',
-                  'Temporary, temp-to-perm and permanent',
+                  'Permanent hires with a 90-day guarantee',
                   'Right-to-Work checks as standard',
                 ].map((point) => (
                   <div key={point} className="flex items-start gap-3">

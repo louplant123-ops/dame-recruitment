@@ -18,8 +18,8 @@ export const metadata: Metadata = {
     template: '%s — Dame Recruitment',
     default: 'Dame Recruitment — Professional Staffing Solutions in the East Midlands',
   },
-  description: 'Professional recruitment services across Leicester, Coventry and the East Midlands. Temporary and permanent staffing solutions for employers and career opportunities for candidates.',
-  keywords: ['recruitment', 'staffing', 'jobs', 'Leicester', 'Coventry', 'East Midlands', 'temporary', 'permanent'],
+  description: 'Professional permanent recruitment services across Leicester, Coventry and the East Midlands. Manufacturing and engineering hires for employers, career opportunities for candidates.',
+  keywords: ['recruitment', 'staffing', 'jobs', 'Leicester', 'Coventry', 'East Midlands', 'permanent recruitment', 'manufacturing jobs', 'engineering jobs'],
   authors: [{ name: 'Dame Recruitment' }],
   creator: 'Dame Recruitment',
   publisher: 'Dame Recruitment',
@@ -78,7 +78,7 @@ const organizationJsonLd = {
   logo: 'https://damerecruitment.co.uk/dame-logo.png',
   image: 'https://damerecruitment.co.uk/og-image.png',
   description:
-    'East Midlands recruitment specialists providing temporary and permanent staffing for warehousing, manufacturing and engineering across Leicester, Nottingham, Derby and Coventry.',
+    'East Midlands recruitment specialists providing permanent hires for manufacturing, engineering, warehousing and logistics across Leicester, Nottingham, Derby and Coventry.',
   telephone: '+443300435011',
   email: 'hello@damerecruitment.co.uk',
   areaServed: [

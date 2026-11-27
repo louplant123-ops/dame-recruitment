@@ -9,9 +9,9 @@ import {
   Truck, 
   Zap,
   UserCheck,
-  ArrowRightLeft,
-  Clock,
-  Shield,
+  Users,
+  Search,
+  Eye,
   Quote,
   FileText,
   BellRing,
@@ -22,10 +22,10 @@ import { PageBanner } from '@/components/PageBanner'
 
 export const metadata: Metadata = {
   title: 'For Employers',
-  description: 'Permanent and temporary recruitment for warehousing, manufacturing & engineering. Fast shortlists, quality hires, and placements that last across the East Midlands.',
+  description: 'Permanent recruitment for manufacturing, engineering & production across the East Midlands. Fast shortlists, quality hires, and placements that last.',
   openGraph: {
     title: 'For Employers | Dame Recruitment',
-    description: 'Same-day shortlists, permanent and temporary hires, transparent fees. East Midlands recruitment specialists.',
+    description: 'Fast shortlists, permanent hires, transparent fees. East Midlands recruitment specialists.',
     url: 'https://damerecruitment.co.uk/employers',
     siteName: 'Dame Recruitment',
     images: OG_IMAGES,
@@ -88,26 +88,26 @@ const sectors = [
 const engagementModels = [
   {
     title: 'Permanent',
-    benefit: 'Full recruitment service with 90-day guarantees',
+    benefit: 'Full recruitment service with 90-day guarantees — no fee until they start',
     icon: UserCheck,
     color: 'border-t-accent-teal'
   },
   {
-    title: 'Temp-to-Perm',
-    benefit: 'Try before you buy with conversion options',
-    icon: ArrowRightLeft,
+    title: 'Multi-Hire',
+    benefit: 'Team builds and ramp-ups managed as one campaign',
+    icon: Users,
     color: 'border-t-accent-yellow'
   },
   {
-    title: 'Temps',
-    benefit: 'Immediate availability with flexible terms',
-    icon: Clock,
+    title: 'Retained Search',
+    benefit: 'Dedicated sourcing for senior or scarce-skill roles',
+    icon: Search,
     color: 'border-t-accent-blue'
   },
   {
-    title: 'Backup Supplier',
-    benefit: 'Emergency cover when your usual supplier fails',
-    icon: Shield,
+    title: 'Confidential',
+    benefit: 'Discreet replacement hiring when it cannot go public',
+    icon: Eye,
     color: 'border-t-accent-green'
   }
 ]
@@ -118,8 +118,8 @@ export default function EmployersPage() {
       <PageBanner
         align="left"
         eyebrow="For employers"
-        title="Reliable staffing across the East Midlands."
-        subtitle="Permanent and temporary recruitment for warehousing, manufacturing, and engineering, delivered with a calm and responsive service."
+        title="Reliable permanent hires across the East Midlands."
+        subtitle="Permanent recruitment for manufacturing, engineering, and production, delivered with a calm and responsive service."
         aside={
           <Link href="/contact" className="dame-button-primary btn-lift">
             Book a call
@@ -136,7 +136,7 @@ export default function EmployersPage() {
               Stop chasing agencies.<br />Start getting results.
             </h1>
             <p className="text-body-lg font-body text-charcoal/80 mb-8 max-w-prose mx-auto">
-              East Midlands recruitment specialists for warehousing, manufacturing, and engineering. Quality candidates, reliable attendance, transparent rates.
+              East Midlands permanent recruitment specialists for manufacturing, engineering, and production. Quality candidates, honest briefs, transparent fees.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link
@@ -171,9 +171,9 @@ export default function EmployersPage() {
               <div className="text-body font-body text-charcoal/50 text-sm mt-1">Successful placements that stick</div>
             </div>
             <div className="text-center px-12 py-6">
-              <div className="text-h2 font-heading font-bold text-accent-yellow mb-1">83% / 92%</div>
-              <div className="text-body font-body font-medium text-charcoal">12-week retention / 4-week attendance</div>
-              <div className="text-body font-body text-charcoal/50 text-sm mt-1">Perm hires / Temp workers</div>
+              <div className="text-h2 font-heading font-bold text-accent-yellow mb-1">83%</div>
+              <div className="text-body font-body font-medium text-charcoal">12-week retention</div>
+              <div className="text-body font-body text-charcoal/50 text-sm mt-1">Permanent hires still in role at 12 weeks</div>
             </div>
           </div>
         </div>
@@ -187,7 +187,7 @@ export default function EmployersPage() {
               How we find the right people
             </h2>
             <p className="text-body-lg font-body text-charcoal/70 max-w-prose mx-auto">
-              Whether you need someone tomorrow or the perfect permanent hire, our three-step process ensures quality every time.
+              Whether it&apos;s a single key hire or a team build, our three-step process ensures quality every time.
             </p>
           </div>
           
@@ -198,7 +198,7 @@ export default function EmployersPage() {
               </div>
               <h3 className="text-h3 font-heading font-semibold text-charcoal mb-3">1. Realistic job preview</h3>
               <p className="text-body font-body text-charcoal/70">
-                No surprises. We tell candidates exactly what the role involves, shift patterns, and site requirements before they commit.
+                No surprises. We tell candidates exactly what the role involves, the shift patterns, and where the job can take them before they commit.
               </p>
             </div>
             
@@ -206,9 +206,9 @@ export default function EmployersPage() {
               <div className="w-16 h-16 bg-accent-blue/15 rounded-full flex items-center justify-center mx-auto mb-5">
                 <BellRing className="w-7 h-7 text-accent-blue" />
               </div>
-              <h3 className="text-h3 font-heading font-semibold text-charcoal mb-3">2. Double confirmation</h3>
+              <h3 className="text-h3 font-heading font-semibold text-charcoal mb-3">2. Offer management</h3>
               <p className="text-body font-body text-charcoal/70">
-                SMS and WhatsApp confirmation 24 hours before start, with pre-vetted backup candidates ready if needed.
+                We handle offers, counter-offers and notice-period worries — the stage where most perm hires fall through.
               </p>
             </div>
             
@@ -218,7 +218,7 @@ export default function EmployersPage() {
               </div>
               <h3 className="text-h3 font-heading font-semibold text-charcoal mb-3">3. Ongoing support</h3>
               <p className="text-body font-body text-charcoal/70">
-                Check-ins during notice periods for perm hires. Day-one follow-ups for temps. We stay involved until the placement sticks.
+                Check-ins through the notice period and after day one. We stay involved until the placement sticks.
               </p>
             </div>
           </div>

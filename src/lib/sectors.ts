@@ -20,10 +20,10 @@ export const SECTORS: SectorData[] = [
     name: 'Warehousing',
     keyword: 'Warehouse',
     intro:
-      'Reliable warehouse staff across the East Midlands — pickers, packers, forklift drivers and team leaders who turn up and get the job done.',
+      'Permanent warehouse and fulfilment staff across the East Midlands — supervisors, team leaders and operatives who commit and stay.',
     overview: [
-      'Warehousing and fulfilment is the backbone of the East Midlands economy, and it lives or dies on attendance. We supply warehouse operatives, forklift drivers and shift leaders who show up on time and hit the ground running.',
-      'Every candidate is interviewed, reference-checked and given a realistic preview of the role — shift patterns, site requirements and pace — before they ever set foot on your floor. That is why our temp attendance rate sits above 90%.',
+      'Warehousing and fulfilment is the backbone of the East Midlands economy, and a stable permanent team beats a revolving door every time. We recruit warehouse operatives, forklift drivers and shift leaders for permanent roles — people who see your site as a career, not a stopgap.',
+      'Every candidate is interviewed, reference-checked and given a realistic preview of the role — shift patterns, site requirements and pace — before they ever set foot on your floor.',
     ],
     roles: [
       'Warehouse Operative',
@@ -35,8 +35,8 @@ export const SECTORS: SectorData[] = [
     ],
     faqs: [
       {
-        q: 'Can you supply forklift drivers at short notice?',
-        a: 'Yes. We hold a pool of accredited counterbalance and reach truck drivers and can usually cover urgent shifts same-day or next-day across Leicester, Nottingham, Derby, Coventry and Northampton.',
+        q: 'Can you find permanent forklift drivers quickly?',
+        a: 'Yes. We maintain relationships with accredited counterbalance and reach truck drivers across Leicester, Nottingham, Derby, Coventry and Northampton, so permanent shortlists move fast.',
       },
       {
         q: 'Do you check licences and certifications?',
@@ -49,10 +49,10 @@ export const SECTORS: SectorData[] = [
     name: 'Manufacturing',
     keyword: 'Manufacturing',
     intro:
-      'Production operatives, machine operators and line leaders for East Midlands manufacturers — vetted for reliability and ready to work.',
+      'Production operatives, machine operators and line leaders for East Midlands manufacturers — permanent hires vetted for reliability.',
     overview: [
-      'From food production to metal fabrication, manufacturers need people who are dependable, safety-conscious and comfortable on a line. We recruit production and assembly staff who keep your output steady.',
-      'We brief every candidate on the realities of the role and confirm attendance the day before each shift, with pre-vetted backups on standby so a no-show never stops your line.',
+      'From food production to metal fabrication, manufacturers need people who are dependable, safety-conscious and comfortable on a line. We recruit permanent production and assembly staff who keep your output steady and your training costs down.',
+      'We brief every candidate on the realities of the role before they accept, and stay involved through the notice period — so offers convert into starts and starts stick.',
     ],
     roles: [
       'Production Operative',
@@ -64,8 +64,8 @@ export const SECTORS: SectorData[] = [
     ],
     faqs: [
       {
-        q: 'Can you scale a team up for a production peak?',
-        a: 'Yes. We regularly ramp teams up for seasonal peaks and new contracts, and scale back down just as smoothly — all on flexible temporary terms.',
+        q: 'Can you hire a full production team at once?',
+        a: 'Yes. We run multi-hire permanent campaigns for new lines, seasonal capacity and contract wins — building stable teams rather than rotating cover.',
       },
       {
         q: 'Do candidates have manufacturing experience?',
@@ -94,7 +94,7 @@ export const SECTORS: SectorData[] = [
     faqs: [
       {
         q: 'Do you recruit for permanent engineering roles?',
-        a: 'Yes — alongside temporary and contract cover, we run full permanent searches for skilled engineering positions, backed by a 90-day placement guarantee.',
+        a: 'Yes — permanent search is our focus. We run full searches for skilled engineering positions, backed by a 90-day placement guarantee.',
       },
       {
         q: 'Can you find shift maintenance engineers?',
@@ -126,8 +126,8 @@ export const SECTORS: SectorData[] = [
         a: 'Yes. We verify licence categories, Driver CPC, tachograph cards and carry out Right to Work checks for every driver we place.',
       },
       {
-        q: 'Can you cover urgent driving shifts?',
-        a: 'We hold a pool of compliant Class 1 and Class 2 drivers and can often cover same-day and weekend shifts across the region.',
+        q: 'Can you find permanent drivers quickly?',
+        a: 'We keep in touch with compliant Class 1 and Class 2 drivers across the region, so permanent driver shortlists do not have to start from scratch.',
       },
     ],
   },
@@ -138,7 +138,7 @@ export const SECTORS: SectorData[] = [
     intro:
       'Finance and office support staff — from credit controllers to payroll administrators — for East Midlands businesses.',
     overview: [
-      'Behind every operation is a finance and office team keeping it running. We recruit accounts, payroll and administrative staff on both temporary and permanent terms.',
+      'Behind every operation is a finance and office team keeping it running. We recruit accounts, payroll and administrative staff for permanent roles across the region.',
       'We screen for the right software skills and the right temperament, so new starters slot into your team quickly.',
     ],
     roles: [
@@ -151,8 +151,8 @@ export const SECTORS: SectorData[] = [
     ],
     faqs: [
       {
-        q: 'Do you cover temporary finance cover?',
-        a: 'Yes — from holiday and maternity cover to year-end and month-end support, we supply experienced finance staff on flexible terms.',
+        q: 'Do you recruit for permanent finance roles?',
+        a: 'Yes — permanent finance and office recruitment is what we do, from payroll administrators through to assistant accountants.',
       },
       {
         q: 'Do you test software skills?',

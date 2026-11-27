@@ -9,7 +9,7 @@ import { OG_IMAGES } from '@/lib/seo'
 export const metadata: Metadata = {
   title: 'Recruitment Locations Across the East Midlands',
   description:
-    'Dame Recruitment supplies temporary and permanent staff across the East Midlands — Leicester, Nottingham, Derby, Coventry and Northampton. Find your local recruitment team.',
+    'Dame Recruitment places permanent staff across the East Midlands — Leicester, Nottingham, Derby, Coventry and Northampton. Find your local recruitment team.',
   keywords: [
     'East Midlands recruitment',
     'recruitment agency Leicester',

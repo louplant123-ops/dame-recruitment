@@ -31,21 +31,21 @@ export const LOCATIONS: LocationData[] = [
     phone: '0116 456 0011',
     phoneHref: 'tel:+441164560011',
     intro:
-      'Temporary and permanent recruitment in Leicester — warehouse, manufacturing, engineering and driving staff who turn up and stay.',
+      'Permanent recruitment in Leicester — warehouse, manufacturing, engineering and driving staff who commit and stay.',
     overview: [
-      'Leicester is one of the busiest logistics and manufacturing hubs in the UK, and our local team knows it inside out. Whether you are staffing a distribution centre off the M1, a production line in the city, or a skilled engineering role, we supply people who are reliable and ready to work.',
-      'As Leicester recruitment specialists, we cover the whole county — from the warehouses around Magna Park and Meridian to manufacturers across the city and beyond. Our consultants are local, contactable, and on hand when you need cover fast.',
+      'Leicester is one of the busiest logistics and manufacturing hubs in the UK, and our local team knows it inside out. Whether you are hiring for a distribution centre off the M1, a production line in the city, or a skilled engineering role, we find permanent people who are reliable and ready to work.',
+      'As Leicester recruitment specialists, we cover the whole county — from the warehouses around Magna Park and Meridian to manufacturers across the city and beyond. Our consultants are local, contactable, and move quickly when a key seat needs filling.',
     ],
     nearbyAreas: ['Loughborough', 'Hinckley', 'Coalville', 'Wigston', 'Oadby', 'Market Harborough', 'Lutterworth'],
     sectors: ['warehousing', 'manufacturing', 'engineering', 'logistics-distribution'],
     faqs: [
       {
-        q: 'Do you cover temporary work across Leicestershire?',
-        a: 'Yes. From our Leicester base we supply temporary and permanent staff across the whole county, including Loughborough, Hinckley, Coalville and the Magna Park and Lutterworth distribution corridor.',
+        q: 'Do you recruit permanently across Leicestershire?',
+        a: 'Yes. From our Leicester base we place permanent staff across the whole county, including Loughborough, Hinckley, Coalville and the Magna Park and Lutterworth distribution corridor.',
       },
       {
-        q: 'How quickly can you supply staff in Leicester?',
-        a: 'For temporary roles we can often shortlist within hours and place staff same-day or next-day, thanks to a vetted local pool of warehouse, production and driving candidates.',
+        q: 'How quickly can you shortlist in Leicester?',
+        a: 'For most permanent roles we shortlist within days, thanks to an active local network of warehouse, production and driving candidates.',
       },
     ],
   },
@@ -59,7 +59,7 @@ export const LOCATIONS: LocationData[] = [
       'Recruitment in Nottingham — dependable warehouse, manufacturing and logistics staff for employers across Nottinghamshire.',
     overview: [
       'Nottingham combines a strong manufacturing base with fast-growing distribution and logistics operations. Our Nottingham team supplies the operatives, drivers and skilled staff that keep these businesses moving.',
-      'We recruit across the city and the wider county, briefing every candidate properly and confirming attendance before each shift so you are never left short.',
+      'We recruit across the city and the wider county, briefing every candidate properly and managing the offer and notice period so hires actually start.',
     ],
     nearbyAreas: ['Beeston', 'Arnold', 'West Bridgford', 'Hucknall', 'Mansfield', 'Ilkeston', 'Eastwood'],
     sectors: ['warehousing', 'manufacturing', 'logistics-distribution', 'engineering'],
@@ -69,8 +69,8 @@ export const LOCATIONS: LocationData[] = [
         a: 'We place staff across Nottinghamshire, including Beeston, Arnold, West Bridgford, Hucknall and Mansfield, as well as the logistics sites along the M1.',
       },
       {
-        q: 'Can you provide both temp and permanent staff in Nottingham?',
-        a: 'Yes — we handle temporary, temp-to-perm and permanent recruitment, with a 90-day guarantee on permanent placements.',
+        q: 'Do you only recruit permanent roles in Nottingham?',
+        a: 'Yes — permanent recruitment is our focus, backed by a 90-day guarantee on every placement.',
       },
     ],
   },
@@ -91,7 +91,7 @@ export const LOCATIONS: LocationData[] = [
     faqs: [
       {
         q: 'Do you recruit skilled engineers in Derby?',
-        a: 'Yes. Derby\u2019s engineering sector is a core focus for us — we place maintenance engineers, fitters, CNC operators and electrical technicians on both contract and permanent terms.',
+        a: 'Yes. Derby\u2019s engineering sector is a core focus for us — we place maintenance engineers, fitters, CNC operators and electrical technicians in permanent roles.',
       },
       {
         q: 'Which areas near Derby do you cover?',
@@ -119,8 +119,8 @@ export const LOCATIONS: LocationData[] = [
         a: 'Yes. From our Coventry base we supply staff across Warwickshire, including Nuneaton, Bedworth, Rugby, Kenilworth and Leamington Spa.',
       },
       {
-        q: 'Can you supply drivers and warehouse staff at short notice?',
-        a: 'We hold a vetted local pool of warehouse operatives and HGV drivers and can often cover urgent and same-day shifts.',
+        q: 'Can you find drivers and warehouse staff quickly?',
+        a: 'We keep in touch with vetted warehouse operatives and HGV drivers across the region, so permanent shortlists move fast.',
       },
     ],
   },
@@ -134,7 +134,7 @@ export const LOCATIONS: LocationData[] = [
       'Recruitment in Northampton — warehouse, distribution and manufacturing staff for the UK\u2019s logistics golden triangle.',
     overview: [
       'Northampton sits at the heart of the UK\u2019s distribution \u201cgolden triangle\u201d, home to some of the largest warehouses in the country. Our team supplies the operatives, pickers, drivers and team leaders these sites depend on.',
-      'We brief candidates on shift patterns and site requirements up front and confirm attendance before each shift, keeping fulfilment running smoothly even at peak.',
+      'We brief candidates on shift patterns and site requirements up front and stay involved through the notice period, keeping fulfilment teams stable even at peak.',
     ],
     nearbyAreas: ['Wellingborough', 'Kettering', 'Daventry', 'Towcester', 'Rushden', 'Corby'],
     sectors: ['warehousing', 'logistics-distribution', 'manufacturing'],
@@ -144,8 +144,8 @@ export const LOCATIONS: LocationData[] = [
         a: 'Yes — large-scale warehouse and distribution staffing is one of our specialisms in Northamptonshire, including Daventry, Wellingborough and the surrounding logistics parks.',
       },
       {
-        q: 'Can you ramp teams up for seasonal peaks?',
-        a: 'We regularly scale warehouse and fulfilment teams up for peak periods and back down again, all on flexible temporary terms.',
+        q: 'Can you hire a whole team for a seasonal peak?',
+        a: 'We run multi-hire permanent campaigns for new contracts and peak capacity, building stable teams rather than rotating cover.',
       },
     ],
   },

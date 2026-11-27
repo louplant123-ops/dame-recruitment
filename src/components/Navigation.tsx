@@ -4,29 +4,18 @@ import { useState } from 'react'
 import Link from 'next/link'
 import Image from 'next/image'
 import { usePathname } from 'next/navigation'
-import { Menu, X, ChevronDown } from 'lucide-react'
+import { Menu, X } from 'lucide-react'
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
-  const [activeDropdown, setActiveDropdown] = useState<string | null>(null)
   const pathname = usePathname()
 
   const toggleMenu = () => setIsMenuOpen(!isMenuOpen)
-  const toggleDropdown = (label: string) => {
-    setActiveDropdown(activeDropdown === label ? null : label)
-  }
 
   const navLinks = [
     { href: '/employers', label: 'Employers' },
     { href: '/jobs', label: 'Jobs' },
-    { 
-      href: '/register', 
-      label: 'Register',
-      submenu: [
-        { href: '/permanent-register', label: 'Permanent Roles' },
-        { href: '/register', label: 'Temp Work' }
-      ]
-    },
+    { href: '/permanent-register', label: 'Register' },
     { href: '/contact', label: 'Contact' },
   ]
 
@@ -53,42 +42,16 @@ export default function Navigation() {
           <div className="hidden md:flex items-center space-x-8">
             {navLinks.map((link) => (
               <div key={link.href} className="relative">
-                {link.submenu ? (
-                  <div className="relative">
-                    <button
-                      onClick={() => toggleDropdown(link.label)}
-                      className="flex items-center gap-1 font-body text-charcoal hover:text-primary-red transition-colors focus:outline-none focus:ring-2 focus:ring-primary-red focus:ring-offset-2 rounded-sm px-2 py-1"
-                    >
-                      {link.label}
-                      <ChevronDown size={16} className={`transition-transform ${activeDropdown === link.label ? 'rotate-180' : ''}`} />
-                    </button>
-                    {activeDropdown === link.label && (
-                      <div className="absolute top-full left-0 mt-1 w-48 bg-white border border-neutral-light rounded-lg shadow-lg z-50">
-                        {link.submenu.map((sublink) => (
-                          <Link
-                            key={sublink.href}
-                            href={sublink.href}
-                            onClick={() => setActiveDropdown(null)}
-                            className="block px-4 py-3 font-body text-charcoal hover:bg-neutral-light hover:text-primary-red transition-colors first:rounded-t-lg last:rounded-b-lg"
-                          >
-                            {sublink.label}
-                          </Link>
-                        ))}
-                      </div>
-                    )}
-                  </div>
-                ) : (
-                  <Link
-                    href={link.href}
-                    className={`font-body transition-colors focus:outline-none focus:ring-2 focus:ring-primary-red focus:ring-offset-2 rounded-sm px-2 py-1 ${
-                      pathname === link.href || pathname.startsWith(link.href + '/')
-                        ? 'text-primary-red font-medium'
-                        : 'text-charcoal hover:text-primary-red'
-                    }`}
-                  >
-                    {link.label}
-                  </Link>
-                )}
+                <Link
+                  href={link.href}
+                  className={`font-body transition-colors focus:outline-none focus:ring-2 focus:ring-primary-red focus:ring-offset-2 rounded-sm px-2 py-1 ${
+                    pathname === link.href || pathname.startsWith(link.href + '/')
+                      ? 'text-primary-red font-medium'
+                      : 'text-charcoal hover:text-primary-red'
+                  }`}
+                >
+                  {link.label}
+                </Link>
               </div>
             ))}
             
@@ -140,43 +103,17 @@ export default function Navigation() {
                 <div className="space-y-1">
                   {navLinks.map((link) => (
                     <div key={link.href}>
-                      {link.submenu ? (
-                        <div>
-                          <button
-                            onClick={() => toggleDropdown(link.label)}
-                            className="flex items-center justify-between w-full px-6 py-3 font-body text-charcoal hover:bg-neutral-light hover:text-primary-red transition-colors focus:outline-none focus:ring-2 focus:ring-primary-red focus:ring-inset"
-                          >
-                            {link.label}
-                            <ChevronDown size={16} className={`transition-transform ${activeDropdown === link.label ? 'rotate-180' : ''}`} />
-                          </button>
-                          {activeDropdown === link.label && (
-                            <div className="bg-neutral-light/50">
-                              {link.submenu.map((sublink) => (
-                                <Link
-                                  key={sublink.href}
-                                  href={sublink.href}
-                                  onClick={toggleMenu}
-                                  className="block px-10 py-2 font-body text-sm text-charcoal hover:bg-neutral-light hover:text-primary-red transition-colors"
-                                >
-                                  {sublink.label}
-                                </Link>
-                              ))}
-                            </div>
-                          )}
-                        </div>
-                      ) : (
-                        <Link
-                          href={link.href}
-                          onClick={toggleMenu}
-                          className={`block px-6 py-3 font-body transition-colors focus:outline-none focus:ring-2 focus:ring-primary-red focus:ring-inset ${
-                            pathname === link.href || pathname.startsWith(link.href + '/')
-                              ? 'bg-neutral-light text-primary-red font-medium'
-                              : 'text-charcoal hover:bg-neutral-light hover:text-primary-red'
-                          }`}
-                        >
-                          {link.label}
-                        </Link>
-                      )}
+                      <Link
+                        href={link.href}
+                        onClick={toggleMenu}
+                        className={`block px-6 py-3 font-body transition-colors focus:outline-none focus:ring-2 focus:ring-primary-red focus:ring-inset ${
+                          pathname === link.href || pathname.startsWith(link.href + '/')
+                            ? 'bg-neutral-light text-primary-red font-medium'
+                            : 'text-charcoal hover:bg-neutral-light hover:text-primary-red'
+                        }`}
+                      >
+                        {link.label}
+                      </Link>
                     </div>
                   ))}
                 </div>

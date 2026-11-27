@@ -9,9 +9,8 @@ export default function Footer() {
   const footerLinks = [
     { href: '/employers', label: 'For Employers' },
     { href: '/jobs', label: 'Job Search' },
-    { href: '/register', label: 'Register' },
+    { href: '/permanent-register', label: 'Register' },
     { href: '/contact', label: 'Contact Us' },
-    { href: '/temporary-workers-handbook', label: 'Temporary Workers Handbook' },
     { href: '/policies-procedures', label: 'Policies & Procedures' },
     { href: '/modern-slavery-statement', label: 'Modern Slavery Statement' },
     { href: '/data-processing', label: 'Data Processing' },
@@ -32,8 +31,8 @@ export default function Footer() {
     },
     {
       icon: Clock,
-      text: 'Permanent & Temp',
-      description: 'Recruitment solutions for every hiring need'
+      text: 'Permanent Specialists',
+      description: 'Direct-hire recruitment for manufacturing and engineering'
     }
   ]
 

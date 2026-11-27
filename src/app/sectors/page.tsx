@@ -9,7 +9,7 @@ import { OG_IMAGES } from '@/lib/seo'
 export const metadata: Metadata = {
   title: 'Sectors We Recruit For',
   description:
-    'Specialist recruitment across warehousing, manufacturing, engineering, logistics, finance and energy in the East Midlands. Temporary and permanent staff who deliver.',
+    'Specialist permanent recruitment across manufacturing, engineering, warehousing, logistics, finance and energy in the East Midlands. Staff who deliver and stay.',
   keywords: [
     'warehouse recruitment',
     'manufacturing recruitment',

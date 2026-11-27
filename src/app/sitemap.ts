@@ -87,7 +87,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
     ...sectorEntries,
     {
-      url: `${BASE_URL}/register/`,
+      url: `${BASE_URL}/permanent-register/`,
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.7,
@@ -109,18 +109,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       lastModified: new Date(),
       changeFrequency: 'monthly',
       priority: 0.6,
-    },
-    {
-      url: `${BASE_URL}/permanent-register/`,
-      lastModified: new Date(),
-      changeFrequency: 'monthly',
-      priority: 0.5,
-    },
-    {
-      url: `${BASE_URL}/temporary-workers-handbook/`,
-      lastModified: new Date(),
-      changeFrequency: 'yearly',
-      priority: 0.4,
     },
     {
       url: `${BASE_URL}/modern-slavery-statement/`,

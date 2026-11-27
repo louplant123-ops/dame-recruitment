@@ -6,6 +6,7 @@ import { PageCTA } from '@/components/PageCTA'
 export const metadata: Metadata = {
   title: 'Temporary Workers Handbook',
   description: 'Dame Recruitment temporary workers handbook covering assignments, pay, absence, holiday, health and safety, agency worker regulations, and workplace policies.',
+  robots: { index: false, follow: false },
   alternates: {
     canonical: '/temporary-workers-handbook',
   },

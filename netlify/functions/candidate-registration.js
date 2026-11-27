@@ -133,6 +133,7 @@ exports.handler = async (event, context) => {
       availability: body.availability || body.start_availability || body.whenCanYouStart,
       transport: body.transport,
       maxTravelDistance: body.maxTravelDistance,
+      maxCommuteDistance: body.maxCommuteDistance,
       fltLicense: body.fltLicense === 'true',
       fltTypes: body.fltTypes,
       otherLicenses: body.otherLicenses,
@@ -145,9 +146,103 @@ exports.handler = async (event, context) => {
       currentStartDate: body.currentStartDate,
       employmentHistory: body.employmentHistory,
       registrationType: body.registrationType || 'temp',
+      // Perm-register fields (permanent-register page sends these; the temp
+      // Part 1 form doesn't). Mapped onto the shared contact columns below.
+      careerObjective: body.careerObjective,
+      careerGoals: body.careerGoals,
+      motivations: body.motivations,
+      expectedSalary: body.expectedSalary || body.expected_annual_salary,
+      currentSalary: body.currentSalary,
+      salaryNegotiable: body.salaryNegotiable === 'true' || body.salaryNegotiable === true,
+      preferredJobTypes: body.preferredJobTypes,
+      preferredIndustries: body.preferredIndustries,
+      preferredLocations: body.preferredLocations,
+      willingToRelocate: body.willingToRelocate === 'true' || body.willingToRelocate === true,
+      remoteWorkPreference: body.remoteWorkPreference,
+      noticePeriod: body.noticePeriod,
+      availableStartDate: body.availableStartDate,
+      interviewAvailability: body.interviewAvailability,
+      linkedinProfile: body.linkedinProfile,
+      education: body.education,
+      professionalQualifications: body.professionalQualifications,
+      keySkills: body.keySkills,
+      languages: body.languages,
+      drivingLicense: body.drivingLicense === 'true' || body.drivingLicense === true,
+      ownVehicle: body.ownVehicle === 'true' || body.ownVehicle === true,
+      additionalInfo: body.additionalInfo,
       source: body.source || 'website_registration',
       processed: false
     };
+
+    // Perm registrations prefer their own field names over the Part-1 names.
+    const isPerm = registrationData.registrationType === 'permanent';
+    if (isPerm) {
+      if (!registrationData.jobTypes && registrationData.preferredJobTypes) {
+        registrationData.jobTypes = registrationData.preferredJobTypes;
+      }
+      if (!registrationData.industries && registrationData.preferredIndustries) {
+        registrationData.industries = registrationData.preferredIndustries;
+      }
+      if (!registrationData.availability && registrationData.availableStartDate) {
+        registrationData.availability = registrationData.availableStartDate;
+      }
+      if (!registrationData.maxTravelDistance && registrationData.maxCommuteDistance) {
+        registrationData.maxTravelDistance = registrationData.maxCommuteDistance;
+      }
+    }
+
+    // Perm-field parsers → contacts.expected_annual_salary / notice_period_days.
+    // "£45,000" | "40000-50000" | "45k" → number; "4 weeks"/"1 month"/"Immediate" → days.
+    const parseAnnualSalary = (raw) => {
+      if (raw == null || raw === '') return null;
+      const s = String(raw).toLowerCase().replace(/[£,\s]/g, '');
+      const nums = (s.replace(/k(?![a-z])/g, '000').match(/\d+/g) || []).map(Number);
+      if (!nums.length) return null;
+      return Math.round(nums.reduce((a, b) => a + b, 0) / nums.length);
+    };
+    const parseNoticeDays = (raw) => {
+      if (!raw) return null;
+      const s = String(raw).toLowerCase().trim();
+      if (/immediate|asap|now/.test(s)) return 0;
+      const m = s.match(/(\d+(?:\.\d+)?)\s*(day|week|month)/);
+      if (!m) return null;
+      const n = parseFloat(m[1]);
+      return Math.round(m[2] === 'month' ? n * 30 : m[2] === 'week' ? n * 7 : n);
+    };
+    const expectedAnnualSalary = isPerm ? parseAnnualSalary(registrationData.expectedSalary) : null;
+    const noticePeriodDays = isPerm ? parseNoticeDays(registrationData.noticePeriod) : null;
+
+    // Perm profiles carry fields with no contact column (career goals,
+    // education, quals, LinkedIn, relocation). Persist them verbatim in
+    // contacts.notes so the consultant sees the full registration.
+    const permNotes = (() => {
+      if (!isPerm) return null;
+      const lines = ['PERMANENT REGISTRATION — additional details:'];
+      const push = (label, v) => { if (v != null && v !== '' && v !== '[]') lines.push(`${label}: ${v}`); };
+      const arr = (v) => {
+        if (!v) return null;
+        const p = typeof v === 'string' ? (() => { try { return JSON.parse(v); } catch { return v; } })() : v;
+        return Array.isArray(p) ? p.map(x => (typeof x === 'object' ? (x.name || x.position || x.institution || JSON.stringify(x)) : x)).join('; ') : String(p);
+      };
+      push('Career objective', registrationData.careerObjective);
+      push('Career goals', registrationData.careerGoals);
+      push('Motivations', registrationData.motivations);
+      push('Current salary', registrationData.currentSalary);
+      push('Salary negotiable', registrationData.salaryNegotiable ? 'yes' : null);
+      push('Preferred locations', arr(registrationData.preferredLocations));
+      push('Willing to relocate', registrationData.willingToRelocate ? 'yes' : null);
+      push('Remote preference', registrationData.remoteWorkPreference);
+      push('Interview availability', registrationData.interviewAvailability);
+      push('LinkedIn', registrationData.linkedinProfile);
+      push('Education', arr(registrationData.education));
+      push('Qualifications', arr(registrationData.professionalQualifications));
+      push('Key skills', arr(registrationData.keySkills));
+      push('Languages', arr(registrationData.languages));
+      push('Driving licence', registrationData.drivingLicense ? 'yes' : null);
+      push('Own vehicle', registrationData.ownVehicle ? 'yes' : null);
+      push('Additional info', registrationData.additionalInfo);
+      return lines.length > 1 ? lines.join('\n') : null;
+    })();
     
     console.log(candidateId ? `📝 Updating existing candidate: ${candidateId}` : '✨ Creating new candidate registration');
     console.log('📋 Registration Data Fields:', {
@@ -314,8 +409,12 @@ async function forwardToDameDesk(registrationData, cvFileData, candidateId) {
           driving_license = $29,
           skills = $30,
           employment_history = $31,
+          candidate_type = $32,
+          expected_annual_salary = COALESCE($33, expected_annual_salary),
+          notice_period_days = COALESCE($34, notice_period_days),
+          notes = CASE WHEN $35::text IS NOT NULL THEN COALESCE(notes || E'\n\n', '') || $35 ELSE notes END,
           updated_at = CURRENT_TIMESTAMP
-        WHERE id = $32 AND type = 'candidate'
+        WHERE id = $36 AND type = 'candidate'
         RETURNING id
       `;
       
@@ -426,6 +525,10 @@ async function forwardToDameDesk(registrationData, cvFileData, candidateId) {
         registrationData.drivingLicense || null,
         mergedSkills || null,
         employmentHistoryUpdate ? JSON.stringify(employmentHistoryUpdate) : null,
+        isPerm ? 'perm' : 'temp',
+        expectedAnnualSalary,
+        noticePeriodDays,
+        permNotes,
         candidateId
       ]);
       
@@ -567,11 +670,13 @@ async function forwardToDameDesk(registrationData, cvFileData, candidateId) {
           flt_license, flt_types, other_licenses,
           medical_conditions, disability_info, reasonable_adjustments,
           skills, employment_history,
+          candidate_type, expected_annual_salary, notice_period_days, notes,
           type, source, status, created_at, updated_at
         ) VALUES (
           $1, $2, $3, $4, $5, $6, $7, $8, $9, $10, $11, $12, $13,
           $14, $15, $16, $17, $18, $19, $20, $21, $22, $23, $24, $25, $26, $27, $28, $29, $30, $31,
-          'candidate', 'website_registration', 'active', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
+          $32, $33, $34, $35,
+          'candidate', $36, 'active', CURRENT_TIMESTAMP, CURRENT_TIMESTAMP
         )
         RETURNING id
       `;
@@ -682,7 +787,12 @@ async function forwardToDameDesk(registrationData, cvFileData, candidateId) {
         registrationData.disabilityInfo || null,
         registrationData.reasonableAdjustments || null,
         mergedSkillsInsert || null,
-        employmentHistoryInsert ? JSON.stringify(employmentHistoryInsert) : null
+        employmentHistoryInsert ? JSON.stringify(employmentHistoryInsert) : null,
+        isPerm ? 'perm' : 'temp',
+        expectedAnnualSalary,
+        noticePeriodDays,
+        permNotes,
+        isPerm ? 'website_perm_registration' : 'website_registration'
       ]);
       
       if (insertResult.rowCount > 0) {
@@ -816,7 +926,7 @@ async function forwardToDameDesk(registrationData, cvFileData, candidateId) {
         `, [
           screenTaskId,
           `Screen New Candidate — ${candidateName}`,
-          `${candidateName} just completed Part 1 registration. Review their CV, call them, and decide:\n• Suitable for: Temp / Perm / Both / Not suitable\n• Disposition: Approve / Needs info / Reject\n\nEmail: ${candidateEmail || 'N/A'}\nPhone: ${registrationData.phone || 'N/A'}`,
+          `${candidateName} just completed ${isPerm ? 'permanent' : 'Part 1'} registration. Review their CV, call them, and decide:\n• Suitable for: ${isPerm ? 'Perm / Not suitable' : 'Temp / Perm / Both / Not suitable'}\n• Disposition: Approve / Needs info / Reject\n\nEmail: ${candidateEmail || 'N/A'}\nPhone: ${registrationData.phone || 'N/A'}${isPerm && registrationData.expectedSalary ? `\nExpected salary: ${registrationData.expectedSalary}` : ''}${isPerm && registrationData.noticePeriod ? `\nNotice period: ${registrationData.noticePeriod}` : ''}`,
           finalCandidateId
         ]);
         
@@ -840,8 +950,10 @@ async function forwardToDameDesk(registrationData, cvFileData, candidateId) {
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               type: 'new_registration_screen',
-              title: `New Registration — ${candidateName}`,
-              message: `${candidateName} completed Part 1. Please screen and approve before Part 2 is sent.`,
+              title: `New ${isPerm ? 'Perm ' : ''}Registration — ${candidateName}`,
+              message: isPerm
+                ? `${candidateName} completed a permanent registration. Screen and add to the perm pipeline.`
+                : `${candidateName} completed Part 1. Please screen and approve before Part 2 is sent.`,
               icon: 'person-add-outline',
               color: '#3B82F6',
               linkType: 'contact',
