@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next'
 import { LOCATIONS } from '@/lib/locations'
 import { SECTORS } from '@/lib/sectors'
+import { blogPosts } from '@/lib/newsPosts'
 
 const BASE_URL = 'https://damerecruitment.co.uk'
 const API_BASE = 'https://damedesk-production.up.railway.app'
@@ -104,6 +105,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly',
       priority: 0.6,
     },
+    ...blogPosts.map((post) => ({
+      url: `${BASE_URL}/news/${post.slug}/`,
+      lastModified: new Date(post.publishedAt),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    })),
     {
       url: `${BASE_URL}/post-job/`,
       lastModified: new Date(),
