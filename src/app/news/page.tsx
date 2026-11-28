@@ -22,6 +22,42 @@ export const metadata: Metadata = {
 
 const blogPosts = [
   {
+    id: 6,
+    title: 'East Midlands Manufacturing Salary Guide 2026',
+    slug: 'east-midlands-manufacturing-salary-guide-2026',
+    excerpt: 'What employers are actually paying for permanent manufacturing and engineering roles across the East Midlands — and where the market is moving.',
+    publishedAt: '2026-11-26',
+    category: 'Market Insights',
+    readTime: '6 min read',
+  },
+  {
+    id: 5,
+    title: 'How to Stop Perm Hires Falling Through Before Day One',
+    slug: 'stop-perm-hires-falling-through',
+    excerpt: 'Most permanent hires that collapse do so during the notice period. Here is how to protect the hire from offer to start date.',
+    publishedAt: '2026-11-19',
+    category: 'Hiring Tips',
+    readTime: '5 min read',
+  },
+  {
+    id: 4,
+    title: 'What Do Recruitment Fees Actually Cost? UK Perm Pricing Explained',
+    slug: 'uk-perm-recruitment-fees-explained',
+    excerpt: 'A straight answer on how permanent recruitment fees work in the UK — typical percentages, what you are paying for, and what to ask before you sign.',
+    publishedAt: '2026-11-12',
+    category: 'Industry Trends',
+    readTime: '5 min read',
+  },
+  {
+    id: 3,
+    title: 'Why Your Job Ad Is Not Getting Applicants (And How to Fix It)',
+    slug: 'why-job-ad-not-getting-applicants',
+    excerpt: 'If your manufacturing or engineering vacancy is sitting empty, the problem is usually the ad, the salary, or the speed — here is how to diagnose it.',
+    publishedAt: '2026-11-05',
+    category: 'Hiring Tips',
+    readTime: '5 min read',
+  },
+  {
     id: 1,
     title: 'How to Reduce No-Shows in Manufacturing Recruitment',
     slug: 'reduce-no-shows-manufacturing-recruitment',
