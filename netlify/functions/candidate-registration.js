@@ -920,13 +920,14 @@ async function forwardToDameDesk(registrationData, cvFileData, candidateId) {
       try {
         console.log('� Creating screening task for candidate:', finalCandidateId);
         const screenTaskId = `TASK_SCREEN_${Date.now()}_${Math.random().toString(36).substr(2, 8)}`;
+        const needsSponsorship = /sponsorship/i.test(registrationData.rightToWork || '');
         await client.query(`
           INSERT INTO tasks (id, title, description, type, priority, status, contact_id, due_date, created_at)
           VALUES ($1, $2, $3, 'candidate_screening', 'high', 'pending', $4, CURRENT_TIMESTAMP + INTERVAL '4 hours', CURRENT_TIMESTAMP)
         `, [
           screenTaskId,
-          `Screen New Candidate — ${candidateName}`,
-          `${candidateName} just completed ${isPerm ? 'permanent' : 'Part 1'} registration. Review their CV, call them, and decide:\n• Suitable for: ${isPerm ? 'Perm / Not suitable' : 'Temp / Perm / Both / Not suitable'}\n• Disposition: Approve / Needs info / Reject\n\nEmail: ${candidateEmail || 'N/A'}\nPhone: ${registrationData.phone || 'N/A'}${isPerm && registrationData.expectedSalary ? `\nExpected salary: ${registrationData.expectedSalary}` : ''}${isPerm && registrationData.noticePeriod ? `\nNotice period: ${registrationData.noticePeriod}` : ''}`,
+          `${needsSponsorship ? '[NEEDS SPONSORSHIP] ' : ''}Screen New Candidate — ${candidateName}`,
+          `${candidateName} just completed ${isPerm ? 'permanent' : 'Part 1'} registration. Review their CV, call them, and decide:\n• Suitable for: ${isPerm ? 'Perm / Not suitable' : 'Temp / Perm / Both / Not suitable'}\n• Disposition: Approve / Needs info / Reject\n\nEmail: ${candidateEmail || 'N/A'}\nPhone: ${registrationData.phone || 'N/A'}${registrationData.rightToWork ? `\nRight to work: ${registrationData.rightToWork}` : ''}${needsSponsorship ? '\nThis candidate declared they need visa sponsorship — likely a reject on the perm desk.' : ''}${isPerm && registrationData.expectedSalary ? `\nExpected salary: ${registrationData.expectedSalary}` : ''}${isPerm && registrationData.noticePeriod ? `\nNotice period: ${registrationData.noticePeriod}` : ''}`,
           finalCandidateId
         ]);
         
