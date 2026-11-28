@@ -68,7 +68,7 @@ export default function DocumentsPage() {
       const d = await res.json()
       if (!res.ok) throw new Error(d.error)
       setData(prev => prev ? { ...prev, rtw_status: 'pending', rtw_share_code: shareCode.trim() } : prev)
-      flash('Share code submitted — your consultant will verify it shortly.', true)
+      flash('Share code submitted, your consultant will verify it shortly.', true)
     } catch (err: any) {
       flash(err.message || 'Something went wrong.', false)
     } finally {

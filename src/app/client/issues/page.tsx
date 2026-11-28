@@ -63,7 +63,7 @@ export default function IssuesPage() {
       if (d.issue) setIssues(prev => [d.issue, ...prev])
       setSubject(''); setDescription(''); setCategory('general')
       setShowForm(false)
-      flash("Issue raised — your consultant will be in touch shortly.", true)
+      flash("Issue raised, your consultant will be in touch shortly.", true)
     } catch (err: any) {
       flash(err.message || 'Something went wrong.', false)
     } finally {

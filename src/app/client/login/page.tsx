@@ -173,10 +173,10 @@ export default function ClientLoginPage() {
             </div>
 
             <p className="text-white/50 text-sm mb-5">
-              We sent a 6-digit code — enter it below to sign in.
+              We sent a 6-digit code, enter it below to sign in.
             </p>
 
-            {/* OTP inputs — fixed cell size so boxes stay compact on mobile */}
+            {/* OTP inputs, fixed cell size so boxes stay compact on mobile */}
             <div className="grid grid-cols-6 gap-1.5 sm:gap-2 mb-5 max-w-[17.5rem] mx-auto">
               {code.map((digit, idx) => (
                 <input

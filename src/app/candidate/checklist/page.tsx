@@ -126,7 +126,7 @@ export default function ChecklistPage() {
 
               {allDone && (
                 <p className="text-green-100 text-xs font-semibold mt-3">
-                  All done — you&apos;re ready to start!
+                  All done, you&apos;re ready to start!
                 </p>
               )}
             </div>

@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 
 export const metadata: Metadata = {
-  title: 'Client Portal — Dame Recruitment',
+  title: 'Client Portal, Dame Recruitment',
   description: 'Manage your workforce, timesheets, and invoices with Dame Recruitment.',
   manifest: '/client-manifest.json',
   icons: {

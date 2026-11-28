@@ -1,7 +1,7 @@
 import type { Metadata, Viewport } from 'next'
 
 export const metadata: Metadata = {
-  title: 'My Portal — Dame Recruitment',
+  title: 'My Portal, Dame Recruitment',
   description: 'Your personal Dame Recruitment candidate portal.',
   manifest: '/candidate-manifest.json',
 }

@@ -57,7 +57,7 @@ export default function ShiftsPage() {
       const data = await res.json()
       if (!res.ok) throw new Error(data.error)
       setShifts(prev => prev.map(s => s.id === shiftId ? { ...s, status: data.status } : s))
-      flash(action === 'confirm' ? 'Shift confirmed — see you there!' : 'Shift declined.', action === 'confirm')
+      flash(action === 'confirm' ? 'Shift confirmed, see you there!' : 'Shift declined.', action === 'confirm')
     } catch (err: any) {
       flash(err.message || 'Something went wrong.', false)
     } finally {

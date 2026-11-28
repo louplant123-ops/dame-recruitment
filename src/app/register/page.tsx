@@ -368,13 +368,13 @@ maxTravelDistance: '10',
           const errorText = await response.text();
           console.warn('Error details:', errorText);
           setIsSubmitting(false);
-          setSubmitError('Registration failed — please try again or email us directly.');
+          setSubmitError('Registration failed, please try again or email us directly.');
           return;
         }
       } catch (error) {
         console.error('💥 Error submitting registration:', error);
         setIsSubmitting(false);
-        setSubmitError('Registration failed — please try again or email us directly.');
+        setSubmitError('Registration failed, please try again or email us directly.');
         return;
       }
       

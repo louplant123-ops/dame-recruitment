@@ -94,7 +94,7 @@ export default function DashboardPage() {
                 <p className="text-xs text-gray-400 mt-2.5 leading-relaxed">
                   {me.registrationProgress.completed < me.registrationProgress.total
                     ? 'Complete your registration to get matched with work.'
-                    : 'All done — your consultant will be in touch shortly.'}
+                    : 'All done, your consultant will be in touch shortly.'}
                 </p>
               </div>
             )}

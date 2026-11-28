@@ -138,7 +138,7 @@ export default function TimesheetsPage() {
         </div>
 
         <div className="dame-portal-card flex p-1 gap-1">
-          {([['pending', 'Pending'] , ['all', 'All']] as const).map(([val, label]) => (
+          {([['pending', 'Pending'], ['all', 'All']] as const).map(([val, label]) => (
             <button key={val} onClick={() => setTab(val)}
               className={`flex-1 py-2 text-xs font-bold rounded-lg transition-all
                 ${tab === val ? 'bg-primary-red text-white' : 'text-gray-400 hover:text-gray-600'}`}>
