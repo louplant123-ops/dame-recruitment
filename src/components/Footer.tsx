@@ -154,7 +154,7 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Areas & sectors — internal links for discovery and SEO */}
+      {/* Areas & sectors, internal links for discovery and SEO */}
       <div className="border-t border-charcoal/20">
         <div className="max-w-container mx-auto px-4 sm:px-6 lg:px-8 py-8 grid gap-8 md:grid-cols-2">
           <div>

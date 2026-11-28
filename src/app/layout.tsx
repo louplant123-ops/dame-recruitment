@@ -15,8 +15,8 @@ const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-6QCCQX
 
 export const metadata: Metadata = {
   title: {
-    template: '%s — Dame Recruitment',
-    default: 'Dame Recruitment — Professional Staffing Solutions in the East Midlands',
+    template: '%s, Dame Recruitment',
+    default: 'Dame Recruitment, Professional Staffing Solutions in the East Midlands',
   },
   description: 'Professional permanent recruitment services across Leicester, Coventry and the East Midlands. Manufacturing and engineering hires for employers, career opportunities for candidates.',
   keywords: ['recruitment', 'staffing', 'jobs', 'Leicester', 'Coventry', 'East Midlands', 'permanent recruitment', 'manufacturing jobs', 'engineering jobs'],
@@ -30,7 +30,7 @@ export const metadata: Metadata = {
   },
   metadataBase: new URL('https://damerecruitment.co.uk'),
   openGraph: {
-    title: 'Dame Recruitment — Professional Staffing Solutions',
+    title: 'Dame Recruitment, Professional Staffing Solutions',
     description: 'Professional recruitment services across Leicester, Coventry and the East Midlands.',
     url: 'https://damerecruitment.co.uk',
     siteName: 'Dame Recruitment',
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Dame Recruitment — Professional Staffing Solutions',
+    title: 'Dame Recruitment, Professional Staffing Solutions',
     description: 'Professional recruitment services across Leicester, Coventry and the East Midlands.',
   },
   robots: {

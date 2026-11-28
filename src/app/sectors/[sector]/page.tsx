@@ -150,7 +150,7 @@ export default function SectorPage({ params }: { params: { sector: string } }) {
       <section className="py-16 bg-neutral-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-h2 font-heading font-bold text-charcoal mb-8">
-            {sector.name} recruitment — frequently asked questions
+            {sector.name} recruitment, frequently asked questions
           </h2>
           <div className="space-y-6">
             {sector.faqs.map((item) => (

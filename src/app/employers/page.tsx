@@ -88,7 +88,7 @@ const sectors = [
 const engagementModels = [
   {
     title: 'Permanent',
-    benefit: 'Full recruitment service with 90-day guarantees — no fee until they start',
+    benefit: 'Full recruitment service with 90-day guarantees, no fee until they start',
     icon: UserCheck,
     color: 'border-t-accent-teal'
   },
@@ -208,7 +208,7 @@ export default function EmployersPage() {
               </div>
               <h3 className="text-h3 font-heading font-semibold text-charcoal mb-3">2. Offer management</h3>
               <p className="text-body font-body text-charcoal/70">
-                We handle offers, counter-offers and notice-period worries — the stage where most perm hires fall through.
+                We handle offers, counter-offers and notice-period worries, the stage where most perm hires fall through.
               </p>
             </div>
             

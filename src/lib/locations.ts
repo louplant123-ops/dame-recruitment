@@ -14,7 +14,7 @@ export interface LocationData {
   phoneHref: string
   /** Short line used as the page banner subtitle */
   intro: string
-  /** Body paragraphs — unique, locally relevant copy */
+  /** Body paragraphs, unique, locally relevant copy */
   overview: string[]
   /** Surrounding towns we also cover from this base */
   nearbyAreas: string[]
@@ -31,10 +31,10 @@ export const LOCATIONS: LocationData[] = [
     phone: '0116 456 0011',
     phoneHref: 'tel:+441164560011',
     intro:
-      'Permanent recruitment in Leicester — warehouse, manufacturing, engineering and driving staff who commit and stay.',
+      'Permanent recruitment in Leicester, warehouse, manufacturing, engineering and driving staff who commit and stay.',
     overview: [
       'Leicester is one of the busiest logistics and manufacturing hubs in the UK, and our local team knows it inside out. Whether you are hiring for a distribution centre off the M1, a production line in the city, or a skilled engineering role, we find permanent people who are reliable and ready to work.',
-      'As Leicester recruitment specialists, we cover the whole county — from the warehouses around Magna Park and Meridian to manufacturers across the city and beyond. Our consultants are local, contactable, and move quickly when a key seat needs filling.',
+      'As Leicester recruitment specialists, we cover the whole county, from the warehouses around Magna Park and Meridian to manufacturers across the city and beyond. Our consultants are local, contactable, and move quickly when a key seat needs filling.',
     ],
     nearbyAreas: ['Loughborough', 'Hinckley', 'Coalville', 'Wigston', 'Oadby', 'Market Harborough', 'Lutterworth'],
     sectors: ['warehousing', 'manufacturing', 'engineering', 'logistics-distribution'],
@@ -56,7 +56,7 @@ export const LOCATIONS: LocationData[] = [
     phone: '0115 661 2460',
     phoneHref: 'tel:+441156612460',
     intro:
-      'Recruitment in Nottingham — dependable warehouse, manufacturing and logistics staff for employers across Nottinghamshire.',
+      'Recruitment in Nottingham, dependable warehouse, manufacturing and logistics staff for employers across Nottinghamshire.',
     overview: [
       'Nottingham combines a strong manufacturing base with fast-growing distribution and logistics operations. Our Nottingham team supplies the operatives, drivers and skilled staff that keep these businesses moving.',
       'We recruit across the city and the wider county, briefing every candidate properly and managing the offer and notice period so hires actually start.',
@@ -70,7 +70,7 @@ export const LOCATIONS: LocationData[] = [
       },
       {
         q: 'Do you only recruit permanent roles in Nottingham?',
-        a: 'Yes — permanent recruitment is our focus, backed by a 90-day guarantee on every placement.',
+        a: 'Yes, permanent recruitment is our focus, backed by a 90-day guarantee on every placement.',
       },
     ],
   },
@@ -81,7 +81,7 @@ export const LOCATIONS: LocationData[] = [
     phone: '0330 043 5011',
     phoneHref: 'tel:+443300435011',
     intro:
-      'Recruitment in Derby — engineering, manufacturing and warehouse staff for one of the UK\u2019s great engineering cities.',
+      'Recruitment in Derby, engineering, manufacturing and warehouse staff for one of the UK\u2019s great engineering cities.',
     overview: [
       'Derby is a powerhouse of advanced engineering and manufacturing, and the skilled-staff market here is competitive. We help employers across the city secure dependable operatives and skilled engineers without the usual hassle.',
       'From production lines to maintenance roles and distribution sites, our team supplies people who are properly vetted and matched to the technical detail of your vacancy.',
@@ -91,7 +91,7 @@ export const LOCATIONS: LocationData[] = [
     faqs: [
       {
         q: 'Do you recruit skilled engineers in Derby?',
-        a: 'Yes. Derby\u2019s engineering sector is a core focus for us — we place maintenance engineers, fitters, CNC operators and electrical technicians in permanent roles.',
+        a: 'Yes. Derby\u2019s engineering sector is a core focus for us, we place maintenance engineers, fitters, CNC operators and electrical technicians in permanent roles.',
       },
       {
         q: 'Which areas near Derby do you cover?',
@@ -106,10 +106,10 @@ export const LOCATIONS: LocationData[] = [
     phone: '024 7775 3721',
     phoneHref: 'tel:+442477753721',
     intro:
-      'Recruitment in Coventry — warehouse, manufacturing, automotive and driving staff for Coventry and Warwickshire.',
+      'Recruitment in Coventry, warehouse, manufacturing, automotive and driving staff for Coventry and Warwickshire.',
     overview: [
       'Coventry sits at the centre of the UK motorway network and has a proud automotive and manufacturing heritage. Our Coventry team supplies the warehouse, production and driving staff that local employers rely on.',
-      'With excellent links to the M6, M69 and M40, Coventry is a major logistics location — and we keep a ready pool of vetted operatives and drivers to match demand.',
+      'With excellent links to the M6, M69 and M40, Coventry is a major logistics location, and we keep a ready pool of vetted operatives and drivers to match demand.',
     ],
     nearbyAreas: ['Nuneaton', 'Bedworth', 'Rugby', 'Kenilworth', 'Leamington Spa', 'Warwick'],
     sectors: ['warehousing', 'manufacturing', 'logistics-distribution', 'engineering'],
@@ -131,7 +131,7 @@ export const LOCATIONS: LocationData[] = [
     phone: '01604 969 011',
     phoneHref: 'tel:+441604969011',
     intro:
-      'Recruitment in Northampton — warehouse, distribution and manufacturing staff for the UK\u2019s logistics golden triangle.',
+      'Recruitment in Northampton, warehouse, distribution and manufacturing staff for the UK\u2019s logistics golden triangle.',
     overview: [
       'Northampton sits at the heart of the UK\u2019s distribution \u201cgolden triangle\u201d, home to some of the largest warehouses in the country. Our team supplies the operatives, pickers, drivers and team leaders these sites depend on.',
       'We brief candidates on shift patterns and site requirements up front and stay involved through the notice period, keeping fulfilment teams stable even at peak.',
@@ -141,7 +141,7 @@ export const LOCATIONS: LocationData[] = [
     faqs: [
       {
         q: 'Do you staff large distribution centres around Northampton?',
-        a: 'Yes — large-scale warehouse and distribution staffing is one of our specialisms in Northamptonshire, including Daventry, Wellingborough and the surrounding logistics parks.',
+        a: 'Yes, large-scale warehouse and distribution staffing is one of our specialisms in Northamptonshire, including Daventry, Wellingborough and the surrounding logistics parks.',
       },
       {
         q: 'Can you hire a whole team for a seasonal peak?',

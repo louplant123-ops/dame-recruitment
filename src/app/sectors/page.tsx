@@ -77,7 +77,7 @@ export default function SectorsPage() {
         variant="dual"
         eyebrow="Ready when you are"
         heading="Find the right people, faster."
-        body="Brief us on a role or register for work — whichever side of the desk you are on."
+        body="Brief us on a role or register for work, whichever side of the desk you are on."
         primary={{ href: '/employers', label: 'I need staff', eyebrow: 'For employers' }}
         secondary={{ href: '/jobs', label: 'Browse jobs', eyebrow: 'For candidates' }}
       />

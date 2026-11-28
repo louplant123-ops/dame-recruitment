@@ -171,7 +171,7 @@ export default function LocationPage({ params }: { params: { city: string } }) {
       <section className="py-16 bg-neutral-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-h2 font-heading font-bold text-charcoal mb-8">
-            {location.city} recruitment — frequently asked questions
+            {location.city} recruitment, frequently asked questions
           </h2>
           <div className="space-y-6">
             {location.faqs.map((item) => (
