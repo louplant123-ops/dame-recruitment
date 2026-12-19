@@ -3,6 +3,7 @@ import Link from 'next/link'
 import { ArrowRight, Clock } from 'lucide-react'
 import { PageBanner } from '@/components/PageBanner'
 import { OG_IMAGES } from '@/lib/seo'
+import { blogPosts } from '@/lib/newsPosts'
 
 export const metadata: Metadata = {
   title: 'News & Insights | Dame Recruitment',
@@ -20,35 +21,6 @@ export const metadata: Metadata = {
   },
 }
 
-const blogPosts = [
-  {
-    id: 1,
-    title: 'How to Reduce No-Shows in Manufacturing Recruitment',
-    slug: 'reduce-no-shows-manufacturing-recruitment',
-    excerpt: 'Discover proven strategies to improve candidate reliability and reduce costly no-shows in your manufacturing hiring process.',
-    publishedAt: '2024-01-15',
-    category: 'Hiring Tips',
-    readTime: '5 min read',
-  },
-  {
-    id: 2,
-    title: 'East Midlands Job Market Outlook 2024',
-    slug: 'east-midlands-job-market-outlook-2024',
-    excerpt: 'Analysis of employment trends, salary expectations, and growth sectors across Leicester, Nottingham, and Derby.',
-    publishedAt: '2024-01-10',
-    category: 'Market Insights',
-    readTime: '7 min read',
-  },
-  {
-    id: 3,
-    title: 'Weekly Pay vs Monthly Pay: What Candidates Prefer',
-    slug: 'weekly-pay-vs-monthly-pay-candidates',
-    excerpt: 'Understanding payment preferences in temporary and permanent roles, and how it affects recruitment success.',
-    publishedAt: '2024-01-05',
-    category: 'Industry Trends',
-    readTime: '4 min read',
-  },
-]
 
 const formatDate = (iso: string) =>
   new Date(iso).toLocaleDateString('en-GB', {

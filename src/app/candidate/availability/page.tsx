@@ -208,7 +208,7 @@ export default function AvailabilityPage() {
               <div className={`text-xs px-2 py-1.5 rounded-xl text-center font-medium
                 ${availableCount > 0 ? 'bg-green-50 text-green-700' : 'bg-red-50 text-red-600'}`}>
                 {availableCount === 0
-                  ? 'No days selected — your consultant will be notified'
+                  ? 'No days selected, your consultant will be notified'
                   : `Available ${availableCount} day${availableCount !== 1 ? 's' : ''} this week`}
               </div>
             </>

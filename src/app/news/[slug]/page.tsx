@@ -3,106 +3,7 @@ import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowLeft, Calendar, Clock, Tag } from 'lucide-react'
 import { OG_IMAGES } from '@/lib/seo'
-
-interface BlogPost {
-  id: number
-  title: string
-  slug: string
-  excerpt: string
-  content: string
-  publishedAt: string
-  category: string
-  readTime: string
-  author: string
-  tags: string[]
-}
-
-// Mock blog posts data
-const blogPosts: BlogPost[] = [
-  {
-    id: 1,
-    title: 'How to Reduce No-Shows in Manufacturing Recruitment',
-    slug: 'reduce-no-shows-manufacturing-recruitment',
-    excerpt: 'Discover proven strategies to improve candidate reliability and reduce costly no-shows in your manufacturing hiring process.',
-    content: `
-      <p>No-shows are one of the biggest challenges facing manufacturing recruiters today. When candidates fail to turn up for their first day, it creates costly disruptions and delays production schedules.</p>
-      
-      <h2>Understanding the Root Causes</h2>
-      <p>Before we can solve the problem, we need to understand why candidates don't show up:</p>
-      <ul>
-        <li>Unrealistic job expectations set during the interview process</li>
-        <li>Better offers received from competing employers</li>
-        <li>Lack of engagement between offer acceptance and start date</li>
-        <li>Transport or childcare issues not addressed upfront</li>
-      </ul>
-      
-      <h2>Proven Strategies That Work</h2>
-      <p>At Dame Recruitment, we've developed a systematic approach that has reduced no-shows by over 70%:</p>
-      
-      <h3>1. Honest Job Descriptions</h3>
-      <p>We provide detailed, realistic job descriptions that include shift patterns, physical requirements, and workplace environment. This ensures candidates know exactly what they're signing up for.</p>
-      
-      <h3>2. Pre-Start Engagement</h3>
-      <p>We maintain regular contact with candidates between offer acceptance and start date, including welcome calls and practical support with transport arrangements.</p>
-      
-      <h3>3. Try-Before-You-Buy</h3>
-      <p>Our trial shifts allow candidates to experience the role firsthand before committing, significantly improving retention rates.</p>
-      
-      <h2>The Results</h2>
-      <p>Manufacturers working with Dame Recruitment see:</p>
-      <ul>
-        <li>70% reduction in first-day no-shows</li>
-        <li>85% improvement in 30-day retention</li>
-        <li>Faster time-to-productivity for new hires</li>
-      </ul>
-    `,
-    publishedAt: '2024-01-15',
-    category: 'Hiring Tips',
-    readTime: '5 min read',
-    author: 'Dame Recruitment Team',
-    tags: ['manufacturing', 'no-shows', 'recruitment', 'retention'],
-  },
-  {
-    id: 2,
-    title: 'East Midlands Job Market Outlook 2024',
-    slug: 'east-midlands-job-market-outlook-2024',
-    excerpt: 'Analysis of employment trends, salary expectations, and growth sectors across Leicester, Nottingham, and Derby.',
-    content: `
-      <p>The East Midlands job market continues to show resilience and growth, with several key trends shaping the employment landscape in 2024.</p>
-      
-      <h2>Key Growth Sectors</h2>
-      <p>Manufacturing remains the backbone of the East Midlands economy, with particular strength in:</p>
-      <ul>
-        <li>Automotive manufacturing (Rolls-Royce, Toyota, JCB)</li>
-        <li>Food processing and packaging</li>
-        <li>Logistics and distribution</li>
-        <li>Engineering and advanced manufacturing</li>
-      </ul>
-      
-      <h2>Salary Trends</h2>
-      <p>Average salary increases across key sectors:</p>
-      <ul>
-        <li>Manufacturing operatives: £22,000-£28,000 (+8% from 2023)</li>
-        <li>Warehouse operatives: £20,000-£25,000 (+6% from 2023)</li>
-        <li>Engineering technicians: £28,000-£35,000 (+10% from 2023)</li>
-      </ul>
-      
-      <h2>Skills in Demand</h2>
-      <p>Employers are particularly seeking candidates with:</p>
-      <ul>
-        <li>Forklift licenses (FLT)</li>
-        <li>Quality control experience</li>
-        <li>Lean manufacturing knowledge</li>
-        <li>Health and safety certifications</li>
-      </ul>
-    `,
-    publishedAt: '2024-01-10',
-    category: 'Market Insights',
-    readTime: '7 min read',
-    author: 'Dame Recruitment Team',
-    tags: ['job market', 'East Midlands', 'salary trends', 'manufacturing'],
-  },
-]
+import { blogPosts } from '@/lib/newsPosts'
 
 export async function generateStaticParams() {
   return blogPosts.map((post) => ({
@@ -121,7 +22,7 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     openGraph: {
       title: `${post.title} | Dame Recruitment`,
       description: post.excerpt,
-      url: `https://www.damerecruitment.co.uk/news/${params.slug}`,
+      url: `https://damerecruitment.co.uk/news/${params.slug}`,
       siteName: 'Dame Recruitment',
       type: 'article',
       publishedTime: post.publishedAt,

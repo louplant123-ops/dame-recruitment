@@ -71,7 +71,7 @@ exports.handler = async (event) => {
       body = JSON.parse(event.body);
     }
 
-    const { fullName, email, phone, jobId, jobTitle } = body;
+    const { fullName, email, phone, jobId, jobTitle, workAuth } = body;
 
     // Validate required fields
     if (!fullName || !email || !phone) {
@@ -79,6 +79,17 @@ exports.handler = async (event) => {
         statusCode: 400,
         headers: { ...corsHeaders(), 'Content-Type': 'application/json' },
         body: JSON.stringify({ error: 'fullName, email and phone are required' }),
+      };
+    }
+
+    // Candidates who declare they need sponsorship are silently dropped — the
+    // desk only works direct-hire roles with no sponsorship. Respond as if the
+    // application went through so the filter isn't signalled back to bots.
+    if (workAuth === 'no') {
+      return {
+        statusCode: 200,
+        headers: { ...corsHeaders(), 'Content-Type': 'application/json' },
+        body: JSON.stringify({ success: true, message: 'Application submitted successfully' }),
       };
     }
 
@@ -148,10 +159,14 @@ exports.handler = async (event) => {
     // 3. Create job application record
     if (jobId) {
       const appId = `JA_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+      const notesParts = [
+        cvFile ? `CV: ${cvFile.fileName}` : null,
+        workAuth === 'yes' ? 'RTW: confirmed no sponsorship needed' : null,
+      ].filter(Boolean);
       await client.query(
         `INSERT INTO job_applications (id, job_id, candidate_id, candidate_name, status, source, notes, created_at, updated_at)
          VALUES ($1, $2, $3, $4, 'applied', 'website', $5, NOW(), NOW())`,
-        [appId, jobId, actualCandidateId, candidateName, cvFile ? `CV: ${cvFile.fileName}` : null]
+        [appId, jobId, actualCandidateId, candidateName, notesParts.join(' | ') || null]
       );
       console.log('✅ Job application created:', appId, 'for job:', jobId);
     }

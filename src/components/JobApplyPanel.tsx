@@ -24,6 +24,7 @@ export default function JobApplyPanel({ job }: JobApplyPanelProps) {
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
+  const [workAuth, setWorkAuth] = useState('')
   const [status, setStatus] = useState<FormStatus>('idle')
   const [errorMsg, setErrorMsg] = useState('')
   const cvRef = useRef<HTMLInputElement>(null)
@@ -31,6 +32,14 @@ export default function JobApplyPanel({ job }: JobApplyPanelProps) {
   const handleSubmit = async () => {
     if (!fullName.trim() || !email.trim() || !phone.trim()) {
       setErrorMsg('Please fill in all required fields.')
+      return
+    }
+    if (!workAuth) {
+      setErrorMsg('Please answer the right to work question.')
+      return
+    }
+    if (workAuth === 'no') {
+      setErrorMsg('This role requires the existing right to work in the UK. We are unable to progress applications that need visa sponsorship.')
       return
     }
     setStatus('submitting')
@@ -41,6 +50,7 @@ export default function JobApplyPanel({ job }: JobApplyPanelProps) {
       fd.append('fullName', fullName.trim())
       fd.append('email', email.trim())
       fd.append('phone', phone.trim())
+      fd.append('workAuth', workAuth)
       fd.append('jobId', job.id)
       fd.append('jobTitle', job.title)
       if (cvRef.current?.files?.[0]) {
@@ -162,6 +172,35 @@ export default function JobApplyPanel({ job }: JobApplyPanelProps) {
                   onChange={(e) => setPhone(e.target.value)}
                   className="w-full px-3 py-2 border border-neutral-light rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-red focus:border-transparent"
                 />
+              </div>
+              <div>
+                <label className="block font-body font-medium text-charcoal mb-2">
+                  Do you have the right to work in the UK without visa sponsorship? *
+                </label>
+                <div className="space-y-2">
+                  <label className="flex items-center gap-2 font-body text-charcoal/80">
+                    <input
+                      type="radio"
+                      name="workAuth"
+                      value="yes"
+                      checked={workAuth === 'yes'}
+                      onChange={(e) => setWorkAuth(e.target.value)}
+                      className="accent-primary-red"
+                    />
+                    Yes
+                  </label>
+                  <label className="flex items-center gap-2 font-body text-charcoal/80">
+                    <input
+                      type="radio"
+                      name="workAuth"
+                      value="no"
+                      checked={workAuth === 'no'}
+                      onChange={(e) => setWorkAuth(e.target.value)}
+                      className="accent-primary-red"
+                    />
+                    No
+                  </label>
+                </div>
               </div>
               <div>
                 <label className="block font-body font-medium text-charcoal mb-2">

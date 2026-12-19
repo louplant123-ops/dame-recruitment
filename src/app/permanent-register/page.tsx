@@ -48,6 +48,7 @@ export default function PermanentCandidateRegistration() {
     email: '',
     phone: '',
     dateOfBirth: '',
+    rightToWork: '',
     address: '',
     postcode: '',
     linkedinProfile: '',
@@ -110,6 +111,14 @@ export default function PermanentCandidateRegistration() {
   const remoteOptions = [
     'Office-based only', 'Hybrid (2-3 days office)', 'Hybrid (1-2 days office)',
     'Mostly remote', 'Fully remote', 'Flexible arrangement'
+  ];
+
+  const rightToWorkOptions = [
+    'British or Irish citizen',
+    'Settled or pre-settled status (EUSS)',
+    'Indefinite leave to remain',
+    'Work visa - no sponsorship needed',
+    'Will need visa sponsorship'
   ];
 
   const noticePeriods = [
@@ -370,6 +379,23 @@ export default function PermanentCandidateRegistration() {
             placeholder="https://linkedin.com/in/yourprofile"
             className="w-full px-4 py-3 border border-neutral-light rounded-lg focus:ring-2 focus:ring-primary-red/40 focus:border-primary-red font-body"
           />
+        </div>
+
+        <div>
+          <label className="block text-sm font-body font-medium text-charcoal mb-2">
+            Right to Work *
+          </label>
+          <select
+            required
+            value={formData.rightToWork}
+            onChange={(e) => setFormData(prev => ({ ...prev, rightToWork: e.target.value }))}
+            className="w-full px-4 py-3 border border-neutral-light rounded-lg focus:ring-2 focus:ring-primary-red/40 focus:border-primary-red font-body"
+          >
+            <option value="">Select right to work status</option>
+            {rightToWorkOptions.map((opt) => (
+              <option key={opt} value={opt}>{opt}</option>
+            ))}
+          </select>
         </div>
       </div>
       

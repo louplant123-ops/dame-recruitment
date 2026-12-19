@@ -20,7 +20,7 @@ export function generateMetadata({ params }: { params: { sector: string } }): Me
     return { title: 'Sector Not Found' }
   }
   const title = `${sector.keyword} Recruitment in the East Midlands | Dame Recruitment`
-  const description = `${sector.intro} Temporary and permanent ${sector.name.toLowerCase()} recruitment across Leicester, Nottingham, Derby, Coventry and Northampton.`
+  const description = `${sector.intro} Permanent ${sector.name.toLowerCase()} recruitment across Leicester, Nottingham, Derby, Coventry and Northampton.`
   return {
     title: `${sector.keyword} Recruitment`,
     description,
@@ -33,7 +33,7 @@ export function generateMetadata({ params }: { params: { sector: string } }): Me
     openGraph: {
       title,
       description,
-      url: `https://www.damerecruitment.co.uk/sectors/${sector.slug}`,
+      url: `https://damerecruitment.co.uk/sectors/${sector.slug}`,
       siteName: 'Dame Recruitment',
       images: OG_IMAGES,
     },
@@ -93,7 +93,7 @@ export default function SectorPage({ params }: { params: { sector: string } }) {
                 {[
                   'Vetted, reference-checked candidates',
                   'Realistic job previews before placement',
-                  'Temporary, temp-to-perm and permanent',
+                  'Permanent hires with a 90-day guarantee',
                   'Right-to-Work checks as standard',
                 ].map((point) => (
                   <div key={point} className="flex items-start gap-3">
@@ -150,7 +150,7 @@ export default function SectorPage({ params }: { params: { sector: string } }) {
       <section className="py-16 bg-neutral-white">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
           <h2 className="text-h2 font-heading font-bold text-charcoal mb-8">
-            {sector.name} recruitment — frequently asked questions
+            {sector.name} recruitment, frequently asked questions
           </h2>
           <div className="space-y-6">
             {sector.faqs.map((item) => (

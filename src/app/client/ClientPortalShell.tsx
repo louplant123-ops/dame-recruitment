@@ -48,8 +48,8 @@ const NAV_ITEMS: NavItem[] = [
     icon: (active) => (
       <svg className="w-5 h-5" fill={active ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth={active ? 0 : 1.75} viewBox="0 0 24 24">
         {active
-          ? <path fillRule="evenodd" d="M6 2a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8.414A2 2 0 0019.414 7L14 1.586A2 2 0 0012.586 1H6zm5 7a1 1 0 10-2 0v3.586L7.707 11.293a1 1 0 10-1.414 1.414l3 3a1 1 0 001.414 0l3-3a1 1 0 00-1.414-1.414L11 12.586V9z" clipRule="evenodd" />
-          : <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />}
+          ? <path fillRule="evenodd" d="M7 3a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V9.414A2 2 0 0018.414 8L14 3.586A2 2 0 0012.586 3H7zm2 2h3v4a1 1 0 001 1h4v10H7V5zm7 0l3 3h-3V5z" clipRule="evenodd" />
+          : <path strokeLinecap="round" strokeLinejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />}
       </svg>
     ),
   },
@@ -70,7 +70,7 @@ const NAV_ITEMS: NavItem[] = [
     icon: (active) => (
       <svg className="w-5 h-5" fill={active ? 'currentColor' : 'none'} stroke="currentColor" strokeWidth={active ? 0 : 1.75} viewBox="0 0 24 24">
         {active
-          ? <path fillRule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414 0l4-4a1 1 0 00-1.414-1.414L14 14.586l-2-2V3a1 1 0 00-1-1H3zm11.707 4.293a1 1 0 00-1.414 1.414l3 3a1 1 0 001.414-1.414l-3-3z" clipRule="evenodd" />
+          ? <path fillRule="evenodd" d="M2 11a1 1 0 011-1h2a1 1 0 011 1v5a1 1 0 01-1 1H3a1 1 0 01-1-1v-5zM8 7a1 1 0 011-1h2a1 1 0 011 1v9a1 1 0 01-1 1H9a1 1 0 01-1-1V7zM14 4a1 1 0 011-1h2a1 1 0 011 1v12a1 1 0 01-1 1h-2a1 1 0 01-1-1V4z" clipRule="evenodd" />
           : <path strokeLinecap="round" strokeLinejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />}
       </svg>
     ),
@@ -99,13 +99,10 @@ export default function ClientPortalShell({
         <div className="max-w-lg mx-auto">
           <div className="relative flex items-center justify-between">
             <div className="flex items-center gap-3">
-              {/* Company initials badge */}
               <div className="dame-mark-gradient flex-shrink-0">
-                <div className="w-10 h-10 rounded-[1.15rem] flex items-center justify-center">
-                <span className="text-white font-heading font-bold text-sm leading-none">
+                <span className="w-10 h-10 text-sm">
                   {(company || clientName || 'C').charAt(0).toUpperCase()}
                 </span>
-                </div>
               </div>
               <div>
                 <p className="text-white font-heading font-bold text-base leading-tight">

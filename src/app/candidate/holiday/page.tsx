@@ -73,7 +73,7 @@ export default function HolidayPage() {
       if (!res.ok) throw new Error(d.error)
       if (d.request) setRequests(prev => [d.request, ...prev])
       setStartDate(''); setEndDate(''); setNotes('')
-      flash('Request submitted — your consultant will be in touch.', true)
+      flash('Request submitted, your consultant will be in touch.', true)
     } catch (err: any) {
       flash(err.message || 'Something went wrong.', false)
     } finally {

@@ -1,0 +1,25 @@
+name: Weekly rebuild
+
+# Job detail pages (/jobs/[slug]) are statically generated at build time, so a
+# fresh build is what makes new/changed listings appear and keeps sitemap +
+# datePosted current. This pushes an empty commit each Monday — Netlify builds
+# on push. Safe to delete if a Netlify build hook is ever set up instead.
+on:
+  schedule:
+    - cron: '0 6 * * 1' # Mondays 06:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Trigger rebuild
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --allow-empty -m "chore: weekly rebuild for fresh job listings"
+          git push

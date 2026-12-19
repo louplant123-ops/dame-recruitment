@@ -255,7 +255,7 @@ function renderParagraph(paragraph: string) {
         >
           ico.org.uk/concerns
         </a>
-        , or any other relevant supervisory authority should your personal data be processed outside of the UK, if you believe that your data protection rights have not been adhered to.
+       , or any other relevant supervisory authority should your personal data be processed outside of the UK, if you believe that your data protection rights have not been adhered to.
       </>
     )
   }

@@ -239,7 +239,7 @@ export default function RegisterPart2Page() {
             Complete Your Registration
           </h1>
           <p className="text-lg font-body text-charcoal/80">
-            Part 2 — bank details, right to work, and contract. This should take around 5 minutes.
+            Part 2, bank details, right to work, and contract. This should take around 5 minutes.
           </p>
         </div>
 
@@ -401,7 +401,7 @@ export default function RegisterPart2Page() {
                       required
                     >
                       <option value="">Select verification method</option>
-                      <option value="yoti_digital">Digital Check (Yoti) — Fastest</option>
+                      <option value="yoti_digital">Digital Check (Yoti), Fastest</option>
                       <option value="video_call">Video Call with Consultant</option>
                     </select>
                   </div>
