@@ -360,7 +360,8 @@ export default function PostJobPage() {
                 >
                   <option value="">Select job type</option>
                   <option value="permanent">Permanent</option>
-                  <option value="contract">Contract / Fixed-Term</option>
+                  <option value="temporary">Temporary</option>
+                  <option value="contract">Contract</option>
                 </select>
                 {errors.jobType && (
                   <p className="mt-1 text-sm text-red-600">{errors.jobType}</p>

@@ -2,13 +2,12 @@ import type { Metadata } from 'next'
 
 export const metadata: Metadata = {
   title: 'Register With Us',
-  description: 'Register with Dame Recruitment to access job opportunities across the East Midlands.',
-  robots: { index: false, follow: false },
-  keywords: ['register', 'sign up', 'job seeker', 'candidate registration', 'East Midlands jobs'],
+  description: 'Register with Dame Recruitment to access the best temporary and permanent job opportunities across the East Midlands. Weekly pay, honest job descriptions, and a dedicated consultant.',
+  keywords: ['register', 'sign up', 'job seeker', 'candidate registration', 'East Midlands jobs', 'temporary work', 'permanent jobs'],
   openGraph: {
     title: 'Register With Us | Dame Recruitment',
     description: 'Join our talent pool and get access to the best job opportunities across the East Midlands.',
-    url: 'https://damerecruitment.co.uk/register',
+    url: 'https://www.damerecruitment.co.uk/register',
     siteName: 'Dame Recruitment',
   },
   alternates: {

@@ -10,16 +10,15 @@ const inter = Inter({
   display: 'swap',
 })
 
-// Override per-environment with NEXT_PUBLIC_GA_MEASUREMENT_ID if needed.
-const GA_MEASUREMENT_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID || 'G-6QCCQXXR5K'
+const GA_MEASUREMENT_ID = 'G-6QCCQXXR5K'
 
 export const metadata: Metadata = {
   title: {
-    template: '%s, Dame Recruitment',
-    default: 'Dame Recruitment, Professional Staffing Solutions in the East Midlands',
+    template: '%s — Dame Recruitment',
+    default: 'Dame Recruitment — Professional Staffing Solutions in the East Midlands',
   },
-  description: 'Professional permanent recruitment services across Leicester, Coventry and the East Midlands. Manufacturing and engineering hires for employers, career opportunities for candidates.',
-  keywords: ['recruitment', 'staffing', 'jobs', 'Leicester', 'Coventry', 'East Midlands', 'permanent recruitment', 'manufacturing jobs', 'engineering jobs'],
+  description: 'Professional recruitment services across Leicester, Coventry and the East Midlands. Temporary and permanent staffing solutions for employers and career opportunities for candidates.',
+  keywords: ['recruitment', 'staffing', 'jobs', 'Leicester', 'Coventry', 'East Midlands', 'temporary', 'permanent'],
   authors: [{ name: 'Dame Recruitment' }],
   creator: 'Dame Recruitment',
   publisher: 'Dame Recruitment',
@@ -28,18 +27,18 @@ export const metadata: Metadata = {
     address: false,
     telephone: false,
   },
-  metadataBase: new URL('https://damerecruitment.co.uk'),
+  metadataBase: new URL('https://www.damerecruitment.co.uk'),
   openGraph: {
-    title: 'Dame Recruitment, Professional Staffing Solutions',
+    title: 'Dame Recruitment — Professional Staffing Solutions',
     description: 'Professional recruitment services across Leicester, Coventry and the East Midlands.',
-    url: 'https://damerecruitment.co.uk',
+    url: 'https://www.damerecruitment.co.uk',
     siteName: 'Dame Recruitment',
     locale: 'en_GB',
     type: 'website',
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Dame Recruitment, Professional Staffing Solutions',
+    title: 'Dame Recruitment — Professional Staffing Solutions',
     description: 'Professional recruitment services across Leicester, Coventry and the East Midlands.',
   },
   robots: {
@@ -72,13 +71,13 @@ export const metadata: Metadata = {
 const organizationJsonLd = {
   '@context': 'https://schema.org',
   '@type': ['Organization', 'EmploymentAgency'],
-  '@id': 'https://damerecruitment.co.uk/#organization',
+  '@id': 'https://www.damerecruitment.co.uk/#organization',
   name: 'Dame Recruitment',
-  url: 'https://damerecruitment.co.uk',
-  logo: 'https://damerecruitment.co.uk/dame-logo.png',
-  image: 'https://damerecruitment.co.uk/og-image.png',
+  url: 'https://www.damerecruitment.co.uk',
+  logo: 'https://www.damerecruitment.co.uk/dame-logo.png',
+  image: 'https://www.damerecruitment.co.uk/og-image.png',
   description:
-    'East Midlands recruitment specialists providing permanent hires for manufacturing, engineering, warehousing and logistics across Leicester, Nottingham, Derby and Coventry.',
+    'East Midlands recruitment specialists providing temporary and permanent staffing for warehousing, manufacturing and engineering across Leicester, Nottingham, Derby and Coventry.',
   telephone: '+443300435011',
   email: 'hello@damerecruitment.co.uk',
   areaServed: [
@@ -115,10 +114,10 @@ const organizationJsonLd = {
 const websiteJsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
-  '@id': 'https://damerecruitment.co.uk/#website',
-  url: 'https://damerecruitment.co.uk',
+  '@id': 'https://www.damerecruitment.co.uk/#website',
+  url: 'https://www.damerecruitment.co.uk',
   name: 'Dame Recruitment',
-  publisher: { '@id': 'https://damerecruitment.co.uk/#organization' },
+  publisher: { '@id': 'https://www.damerecruitment.co.uk/#organization' },
   inLanguage: 'en-GB',
 }
 

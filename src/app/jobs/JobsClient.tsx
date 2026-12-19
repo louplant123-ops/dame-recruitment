@@ -30,7 +30,8 @@ function JobsContent() {
   const [selectedLocations, setSelectedLocations] = useState<string[]>([])
   const [selectedTypes, setSelectedTypes] = useState<string[]>([])
   const [selectedShifts, setSelectedShifts] = useState<string[]>([])
-  const [payRange, setPayRange] = useState([10, 30])
+  const [payRange, setPayRange] = useState([10, 50])
+  const [payTouched, setPayTouched] = useState(false)
   const [immediateOnly, setImmediateOnly] = useState(false)
   const [filtersOpen, setFiltersOpen] = useState(false)
   
@@ -91,9 +92,11 @@ function JobsContent() {
         return false
       }
       
-      const jobPay = job.rateType === 'per hour' ? job.payMin * 40 * 52 / 1000 : job.payMin / 1000
-      if (jobPay < payRange[0] || jobPay > payRange[1]) {
-        return false
+      if (payTouched) {
+        const jobPay = job.rateType === 'per hour' ? job.payMin * 40 * 52 / 1000 : job.payMin / 1000
+        if (jobPay < payRange[0] || jobPay > payRange[1]) {
+          return false
+        }
       }
       
       if (immediateOnly && !job.immediateStart) {
@@ -104,7 +107,7 @@ function JobsContent() {
     })
     
     setFilteredJobs(filtered)
-  }, [jobs, searchTerm, selectedLocations, selectedTypes, selectedShifts, payRange, immediateOnly])
+  }, [jobs, searchTerm, selectedLocations, selectedTypes, selectedShifts, payRange, payTouched, immediateOnly])
 
   const locations = ['Leicester', 'Coventry', 'Nottingham', 'Derby']
   const types = ['Temp', 'Perm']
@@ -123,14 +126,15 @@ function JobsContent() {
     selectedTypes.length +
     selectedShifts.length +
     (immediateOnly ? 1 : 0) +
-    (payRange[0] !== 10 || payRange[1] !== 30 ? 1 : 0)
+    (payTouched ? 1 : 0)
 
   const clearAllFilters = () => {
     setSearchTerm('')
     setSelectedLocations([])
     setSelectedTypes([])
     setSelectedShifts([])
-    setPayRange([10, 30])
+    setPayRange([10, 50])
+    setPayTouched(false)
     setImmediateOnly(false)
   }
 
@@ -199,7 +203,7 @@ function JobsContent() {
             min="10"
             max="50"
             value={payRange[0]}
-            onChange={(e) => setPayRange([parseInt(e.target.value), payRange[1]])}
+            onChange={(e) => { setPayTouched(true); setPayRange([parseInt(e.target.value), payRange[1]]) }}
             className="w-full accent-[color:var(--dame-ink)]"
             aria-label="Minimum pay"
           />
@@ -208,7 +212,7 @@ function JobsContent() {
             min="10"
             max="50"
             value={payRange[1]}
-            onChange={(e) => setPayRange([payRange[0], parseInt(e.target.value)])}
+            onChange={(e) => { setPayTouched(true); setPayRange([payRange[0], parseInt(e.target.value)]) }}
             className="w-full accent-[color:var(--dame-ink)]"
             aria-label="Maximum pay"
           />
