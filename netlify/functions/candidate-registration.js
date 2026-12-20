@@ -3,6 +3,7 @@ const https = require('https');
 const http = require('http');
 const crypto = require('crypto');
 const { rateLimit } = require('./db');
+const { resolveRegistrationToken } = require('./registrationToken');
 
 const registrationCorsHeaders = {
   'Access-Control-Allow-Origin': 'https://www.damerecruitment.co.uk',
@@ -104,13 +105,32 @@ exports.handler = async (event, context) => {
       body = JSON.parse(event.body);
     }
     
-    // Get candidate ID from query parameters (if updating existing candidate)
-    const candidateId = event.queryStringParameters?.id || body.candidateId;
+    // Get candidate ID. A signed token (tamper-proof) wins over raw ?id=/body —
+    // it proves the link was issued by DameDesk for this specific candidate.
+    let candidateId = event.queryStringParameters?.id || body.candidateId;
+    const regToken = event.queryStringParameters?.token || body.token;
+    if (regToken) {
+      try {
+        const decoded = await resolveRegistrationToken(regToken);
+        candidateId = decoded.contactId;
+        console.log('🔐 Verified registration token for candidate:', candidateId);
+      } catch (e) {
+        return {
+          statusCode: 401,
+          headers: { ...registrationCorsHeaders, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ error: 'This link is invalid or has expired' })
+        };
+      }
+    }
+
+    // Permission-to-represent consent (only meaningful on the tokenised flow).
+    const rightToRepresent = body.rightToRepresent === 'true' || body.rightToRepresent === true;
     
     // Create registration data with ALL fields
     const registrationData = {
       candidateId: candidateId, // The actual candidate ID to update
       isUpdate: !!candidateId, // Flag to indicate this is updating an existing candidate
+      rightToRepresent, // Candidate authorised us to represent/market them
       timestamp: new Date().toISOString(),
       firstName: body.firstName,
       lastName: body.lastName,
@@ -370,7 +390,22 @@ async function forwardToDameDesk(registrationData, cvFileData, candidateId) {
     await client.connect();
     console.log('📊 Connected to database');
     
-    const isUpdate = registrationData.isUpdate && candidateId;
+    let isUpdate = registrationData.isUpdate && candidateId;
+
+    // A candidate already in DameDesk (same email) is updated, not re-created:
+    // contacts_email_lower_unique would reject the INSERT and fail the form.
+    if (!isUpdate && registrationData.email) {
+      const existing = await client.query(
+        `SELECT id FROM contacts WHERE lower(trim(email)) = lower(trim($1)) AND type = 'candidate' LIMIT 1`,
+        [registrationData.email]
+      );
+      if (existing.rows.length) {
+        candidateId = existing.rows[0].id;
+        registrationData.isUpdate = true;
+        isUpdate = true;
+        console.log('📌 Existing candidate matched by email:', candidateId);
+      }
+    }
     
     console.log(`🎯 Will ${isUpdate ? 'UPDATE' : 'CREATE'} candidate with ID: ${candidateId}`);
     
@@ -381,34 +416,34 @@ async function forwardToDameDesk(registrationData, cvFileData, candidateId) {
           name = $1,
           email = $2,
           phone = $3,
-          date_of_birth = $4,
-          address = $5,
-          postcode = $6,
-          location = $7,
-          gender = $8,
-          nationality = $9,
-          right_to_work = $10,
-          visa_type = $11,
-          visa_expiry = $12,
-          industries = $13,
-          availability = $14,
-          shifts = $15,
-          transport = $16,
-          max_travel_distance = $17,
-          experience_summary = $18,
-          years_of_experience = $19,
-          experience_level = $20,
-          hourly_rate = $21,
-          preferred_job_types = $22,
-          flt_license = $23,
-          flt_types = $24,
-          other_licenses = $25,
-          medical_conditions = $26,
-          disability_info = $27,
-          reasonable_adjustments = $28,
-          driving_license = $29,
-          skills = $30,
-          employment_history = $31,
+          date_of_birth = COALESCE($4, date_of_birth),
+          address = COALESCE($5, address),
+          postcode = COALESCE($6, postcode),
+          location = COALESCE($7, location),
+          gender = COALESCE($8, gender),
+          nationality = COALESCE($9, nationality),
+          right_to_work = COALESCE($10, right_to_work),
+          visa_type = COALESCE($11, visa_type),
+          visa_expiry = COALESCE($12, visa_expiry),
+          industries = COALESCE($13, industries),
+          availability = COALESCE($14, availability),
+          shifts = COALESCE($15, shifts),
+          transport = COALESCE($16, transport),
+          max_travel_distance = COALESCE($17, max_travel_distance),
+          experience_summary = COALESCE($18, experience_summary),
+          years_of_experience = COALESCE($19, years_of_experience),
+          experience_level = COALESCE($20, experience_level),
+          hourly_rate = COALESCE($21, hourly_rate),
+          preferred_job_types = COALESCE($22, preferred_job_types),
+          flt_license = COALESCE($23, flt_license),
+          flt_types = COALESCE($24, flt_types),
+          other_licenses = COALESCE($25, other_licenses),
+          medical_conditions = COALESCE($26, medical_conditions),
+          disability_info = COALESCE($27, disability_info),
+          reasonable_adjustments = COALESCE($28, reasonable_adjustments),
+          driving_license = COALESCE($29, driving_license),
+          skills = COALESCE($30, skills),
+          employment_history = COALESCE($31, employment_history),
           candidate_type = $32,
           expected_annual_salary = COALESCE($33, expected_annual_salary),
           notice_period_days = COALESCE($34, notice_period_days),
@@ -493,6 +528,8 @@ async function forwardToDameDesk(registrationData, cvFileData, candidateId) {
         }
       }
       
+      // Blank answers keep what DameDesk already holds (params $4-$31 are COALESCEd).
+      const blankToNull = (v, i) => (i >= 3 && i <= 30 && (v === '' || v === '[]' || v === 'undefined, undefined') ? null : v);
       const result = await client.query(updateQuery, [
         `${registrationData.firstName} ${registrationData.lastName}`,
         registrationData.email || aiData.email,
@@ -530,7 +567,7 @@ async function forwardToDameDesk(registrationData, cvFileData, candidateId) {
         noticePeriodDays,
         permNotes,
         candidateId
-      ]);
+      ].map(blankToNull));
       
       // Save CV document if uploaded (UPDATE path)
       if (result.rowCount > 0 && cvFileData) {
@@ -621,6 +658,29 @@ async function forwardToDameDesk(registrationData, cvFileData, candidateId) {
         }
       }
       
+      // Record permission to represent if the candidate granted it (UPDATE path).
+      if (result.rowCount > 0 && registrationData.rightToRepresent) {
+        try {
+          await client.query(`
+            ALTER TABLE contacts
+              ADD COLUMN IF NOT EXISTS right_to_represent TEXT,
+              ADD COLUMN IF NOT EXISTS right_to_represent_at TIMESTAMP,
+              ADD COLUMN IF NOT EXISTS right_to_represent_source TEXT
+          `).catch(() => {});
+          await client.query(`
+            UPDATE contacts
+               SET right_to_represent = 'granted',
+                   right_to_represent_at = NOW(),
+                   right_to_represent_source = $2,
+                   updated_at = NOW()
+             WHERE id = $1
+          `, [candidateId, registrationData.registrationType === 'permanent' ? 'perm_web' : 'part1_web']);
+          console.log('✅ Permission to represent recorded for candidate:', candidateId);
+        } catch (rtrErr) {
+          console.warn('⚠️ Could not record permission to represent:', rtrErr.message);
+        }
+      }
+
       // Also create/update registration record in candidate_registrations table
       if (result.rowCount > 0) {
         await client.query(`
@@ -885,6 +945,29 @@ async function forwardToDameDesk(registrationData, cvFileData, candidateId) {
           }
         }
         
+        // Record permission to represent if the candidate granted it (INSERT path).
+        if (registrationData.rightToRepresent) {
+          try {
+            await client.query(`
+              ALTER TABLE contacts
+                ADD COLUMN IF NOT EXISTS right_to_represent TEXT,
+                ADD COLUMN IF NOT EXISTS right_to_represent_at TIMESTAMP,
+                ADD COLUMN IF NOT EXISTS right_to_represent_source TEXT
+            `).catch(() => {});
+            await client.query(`
+              UPDATE contacts
+                 SET right_to_represent = 'granted',
+                     right_to_represent_at = NOW(),
+                     right_to_represent_source = $2,
+                     updated_at = NOW()
+               WHERE id = $1
+            `, [newCandidateId, registrationData.registrationType === 'permanent' ? 'perm_web' : 'part1_web']);
+            console.log('✅ Permission to represent recorded for new candidate:', newCandidateId);
+          } catch (rtrErr) {
+            console.warn('⚠️ Could not record permission to represent:', rtrErr.message);
+          }
+        }
+
         // Create registration record
         await client.query(`
           INSERT INTO candidate_registrations (

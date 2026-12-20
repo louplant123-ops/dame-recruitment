@@ -8,11 +8,17 @@ import { PageBanner } from '@/components/PageBanner'
 function RegistrationForm() {
   const searchParams = useSearchParams()
   const candidateId = searchParams.get('id')
-  
+  // Signed magic-link token (preferred). Carries the trusted candidate id and
+  // turns on the permission-to-represent consent step.
+  const regToken = searchParams.get('token')
+
   const [currentStep, setCurrentStep] = useState(1)
   const [isLoadingCandidate, setIsLoadingCandidate] = useState(false)
+  const [rtrRequired, setRtrRequired] = useState(false)
   const [formData, setFormData] = useState({
     candidateId: candidateId || '', // Store candidate ID for submission
+    token: regToken || '', // Signed token for secure update + consent
+    rightToRepresent: false, // Permission to represent / market to clients
     // Personal Details
     firstName: '',
     lastName: '',
@@ -88,14 +94,18 @@ maxTravelDistance: '10',
     'Medical Information'
   ]
 
-  // Pre-fill form if candidate ID is provided
+  // Pre-fill form if a candidate token or id is provided
   useEffect(() => {
     const loadCandidateData = async () => {
-      if (!candidateId) return
-      
+      if (!candidateId && !regToken) return
+
       setIsLoadingCandidate(true)
       try {
-        const response = await fetch(`/.netlify/functions/get-candidate?id=${candidateId}`, {
+        // Prefer the signed token (tamper-proof) over a raw id.
+        const query = regToken
+          ? `token=${encodeURIComponent(regToken)}`
+          : `id=${encodeURIComponent(candidateId || '')}`
+        const response = await fetch(`/.netlify/functions/get-candidate?${query}`, {
           headers: {
             'X-API-Key': process.env.NEXT_PUBLIC_WEBSITE_API_KEY || ''
           }
@@ -104,6 +114,9 @@ maxTravelDistance: '10',
         if (response.ok) {
           const candidate = await response.json()
           console.log('📋 Pre-filling form with candidate data:', candidate)
+
+          // The token flow turns on the permission-to-represent consent step.
+          if (candidate.rtrRequired || regToken) setRtrRequired(true)
           
           // Split name into first and last name
           const nameParts = candidate.name?.split(' ') || []
@@ -112,13 +125,14 @@ maxTravelDistance: '10',
           
           setFormData(prev => ({
             ...prev,
-            candidateId: candidateId,
+            candidateId: candidate.id || candidateId || '',
             firstName: firstName,
             lastName: lastName,
             email: candidate.email || '',
             phone: candidate.phone || '',
             postcode: candidate.postcode || '',
-            address: candidate.address || ''
+            address: candidate.address || '',
+            rightToRepresent: String(candidate.right_to_represent || '').toLowerCase() === 'granted'
           }))
           
           console.log('✅ Form pre-filled successfully')
@@ -133,7 +147,7 @@ maxTravelDistance: '10',
     }
     
     loadCandidateData()
-  }, [candidateId])
+  }, [candidateId, regToken])
 
   const validateStep = (step: number): boolean => {
     const newErrors: Record<string, string> = {}
@@ -343,6 +357,14 @@ maxTravelDistance: '10',
         if (formData.candidateId) {
           formDataToSend.append('candidateId', formData.candidateId);
           console.log('📝 Updating existing candidate:', formData.candidateId);
+        }
+
+        // Signed token (secure id + consent) and permission-to-represent flag
+        if (formData.token) {
+          formDataToSend.append('token', formData.token);
+        }
+        if (rtrRequired) {
+          formDataToSend.append('rightToRepresent', formData.rightToRepresent.toString());
         }
         
         // Add CV file if uploaded
@@ -1263,6 +1285,23 @@ maxTravelDistance: '10',
                   placeholder="What adjustments or support would help you perform your best work?"
                 />
               </div>
+
+              {rtrRequired && (
+                <div className="bg-[color:var(--dame-surface-soft,#f8fafc)] border border-neutral-light rounded-lg p-4">
+                  <div className="flex items-start space-x-3">
+                    <input
+                      type="checkbox"
+                      id="rightToRepresent"
+                      checked={formData.rightToRepresent}
+                      onChange={(e) => updateFormData('rightToRepresent', e.target.checked)}
+                      className="mt-1 h-4 w-4 text-primary-red focus:ring-primary-red border-neutral-light rounded"
+                    />
+                    <label htmlFor="rightToRepresent" className="font-body text-charcoal/80 text-sm">
+                      <span className="font-medium text-charcoal">Permission to represent.</span> I authorise Dame Recruitment to represent me and to share an anonymised profile of my skills and experience with potential employers in order to find me suitable work. I understand I can withdraw this permission at any time.
+                    </label>
+                  </div>
+                </div>
+              )}
 
               <div className="flex items-start space-x-3">
                 <input

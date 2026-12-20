@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { ChevronRight, ChevronLeft, Upload, Plus, Trash2, MapPin, Briefcase, GraduationCap, Target, Clock, Home, CheckCircle, XCircle } from 'lucide-react';
 import { PageBanner } from '@/components/PageBanner';
 
@@ -42,6 +42,12 @@ interface ProfessionalQualification {
 export default function PermanentCandidateRegistration() {
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState({
+    // DameDesk magic link: signed token (preferred) or legacy ?id=
+    token: '',
+    candidateId: '',
+    // Permission to represent / put forward to employers
+    rightToRepresent: false,
+
     // Personal Information
     firstName: '',
     lastName: '',
@@ -95,6 +101,40 @@ export default function PermanentCandidateRegistration() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [submitMessage, setSubmitMessage] = useState('');
+  const [linkStatus, setLinkStatus] = useState<'none' | 'loading' | 'loaded' | 'invalid'>('none');
+
+  // Links sent from DameDesk carry ?token= (or a legacy ?id=): pre-fill the
+  // candidate's details and update their existing record on submit.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const token = params.get('token') || '';
+    const id = params.get('id') || '';
+    if (!token && !id) return;
+    setLinkStatus('loading');
+    const query = token ? `token=${encodeURIComponent(token)}` : `id=${encodeURIComponent(id)}`;
+    fetch(`/.netlify/functions/get-candidate?${query}`, {
+      headers: { 'X-API-Key': process.env.NEXT_PUBLIC_WEBSITE_API_KEY || '' }
+    })
+      .then(async (res) => {
+        if (!res.ok) throw new Error(String(res.status));
+        const c = await res.json();
+        const [firstName, ...rest] = String(c.name || '').trim().split(/\s+/);
+        setFormData(prev => ({
+          ...prev,
+          token,
+          candidateId: c.id || id,
+          firstName: prev.firstName || firstName || '',
+          lastName: prev.lastName || rest.join(' '),
+          email: prev.email || c.email || '',
+          phone: prev.phone || c.phone || '',
+          postcode: prev.postcode || c.postcode || '',
+          address: prev.address || c.address || '',
+          rightToRepresent: String(c.right_to_represent || '').toLowerCase() === 'granted'
+        }));
+        setLinkStatus('loaded');
+      })
+      .catch(() => setLinkStatus('invalid'));
+  }, []);
 
   const jobTypes = [
     'Full-time Permanent', 'Part-time Permanent', 'Contract (6+ months)',
@@ -1142,6 +1182,19 @@ export default function PermanentCandidateRegistration() {
         )}
       </div>
       
+      <label htmlFor="rightToRepresent" className="flex items-start gap-3 bg-neutral-light/30 border border-neutral-light rounded-lg p-4 cursor-pointer">
+        <input
+          type="checkbox"
+          id="rightToRepresent"
+          checked={formData.rightToRepresent}
+          onChange={(e) => setFormData(prev => ({ ...prev, rightToRepresent: e.target.checked }))}
+          className="mt-1 h-4 w-4 rounded border-neutral-light text-primary-red focus:ring-primary-red"
+        />
+        <span className="font-body text-sm text-charcoal/80">
+          <span className="font-medium text-charcoal">Permission to represent.</span> I authorise Dame Recruitment to represent me and to share my profile with potential employers for suitable permanent roles. I understand I can withdraw this permission at any time.
+        </span>
+      </label>
+
       <div className="bg-accent-teal/10 border border-accent-teal/20 rounded-lg p-4">
         <h3 className="font-heading font-semibold text-charcoal mb-2">What happens next?</h3>
         <ul className="text-sm font-body text-charcoal/70 space-y-1">
@@ -1169,6 +1222,26 @@ export default function PermanentCandidateRegistration() {
               This permanent registration is a little more detailed than the temporary form because it helps us understand your career goals, salary expectations, and ideal next move.
             </p>
           </div>
+
+          {linkStatus === 'loaded' && submitStatus === 'idle' && (
+            <div className="form-feedback form-feedback--success mb-8" role="status" aria-live="polite">
+              <CheckCircle className="form-feedback__icon h-5 w-5" aria-hidden="true" />
+              <div className="flex-1">
+                <p className="font-medium text-[color:var(--dame-ink)]">We&apos;ve filled in the details we already have</p>
+                <p className="text-sm text-[color:var(--dame-muted)] mt-0.5">Check them, add anything missing, and submit to update your registration.</p>
+              </div>
+            </div>
+          )}
+
+          {linkStatus === 'invalid' && submitStatus === 'idle' && (
+            <div className="form-feedback form-feedback--error mb-8" role="alert" aria-live="polite">
+              <XCircle className="form-feedback__icon h-5 w-5" aria-hidden="true" />
+              <div className="flex-1">
+                <p className="font-medium text-[color:var(--dame-ink)]">This link has expired</p>
+                <p className="text-sm text-[color:var(--dame-muted)] mt-0.5">You can still register below, or ask your consultant for a new link.</p>
+              </div>
+            </div>
+          )}
 
           {submitStatus === 'success' && (
             <div className="form-feedback form-feedback--success mb-8" role="alert" aria-live="polite">

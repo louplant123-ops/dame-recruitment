@@ -1,6 +1,7 @@
 // Netlify Function to fetch candidate data from DameDesk
 const crypto = require('crypto');
 const { getDbClient } = require('./db');
+const { resolveRegistrationToken } = require('./registrationToken');
 
 const CORS_HEADERS = {
   'Access-Control-Allow-Origin': 'https://www.damerecruitment.co.uk',
@@ -33,8 +34,25 @@ exports.handler = async (event, context) => {
   }
 
   try {
-    const candidateId = event.queryStringParameters?.id;
-    
+    // Prefer a signed token (tamper-proof) over a raw ?id=. The token carries
+    // the trusted contactId; ?id= remains for legacy links.
+    let candidateId = event.queryStringParameters?.id;
+    let rtrRequired = false;
+    const token = event.queryStringParameters?.token;
+    if (token) {
+      try {
+        const decoded = await resolveRegistrationToken(token);
+        candidateId = decoded.contactId;
+        rtrRequired = true;
+      } catch (e) {
+        return {
+          statusCode: 401,
+          headers: CORS_HEADERS,
+          body: JSON.stringify({ error: 'This link is invalid or has expired' })
+        };
+      }
+    }
+
     if (!candidateId) {
       return {
         statusCode: 400,
@@ -47,7 +65,7 @@ exports.handler = async (event, context) => {
     await client.connect();
 
     const result = await client.query(
-      'SELECT id, name, email, phone, postcode, address, location FROM contacts WHERE id = $1 AND type = $2',
+      'SELECT id, name, email, phone, postcode, address, location, right_to_represent FROM contacts WHERE id = $1 AND type = $2',
       [candidateId, 'candidate']
     );
 
@@ -66,7 +84,7 @@ exports.handler = async (event, context) => {
     return {
       statusCode: 200,
       headers: CORS_HEADERS,
-      body: JSON.stringify(candidate)
+      body: JSON.stringify({ ...candidate, rtrRequired })
     };
 
   } catch (error) {
