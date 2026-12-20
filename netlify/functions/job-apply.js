@@ -159,16 +159,53 @@ exports.handler = async (event) => {
     // 3. Create job application record
     if (jobId) {
       const appId = `JA_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
+
+      let jobConsultant = null;
+      try {
+        const jobRes = await client.query(
+          `SELECT id, title, consultant FROM jobs WHERE id = $1 LIMIT 1`,
+          [jobId]
+        );
+        jobConsultant = jobRes.rows[0]?.consultant || null;
+      } catch (e) {
+        console.warn('⚠️ Could not resolve job owner:', e.message);
+      }
+
       const notesParts = [
         cvFile ? `CV: ${cvFile.fileName}` : null,
         workAuth === 'yes' ? 'RTW: confirmed no sponsorship needed' : null,
       ].filter(Boolean);
       await client.query(
-        `INSERT INTO job_applications (id, job_id, candidate_id, candidate_name, status, source, notes, created_at, updated_at)
-         VALUES ($1, $2, $3, $4, 'applied', 'website', $5, NOW(), NOW())`,
+        `INSERT INTO job_applications (id, job_id, candidate_id, candidate_name, status, source, notes, applied_at, created_at, updated_at)
+         VALUES ($1, $2, $3, $4, 'applied', 'website', $5, NOW(), NOW(), NOW())`,
         [appId, jobId, actualCandidateId, candidateName, notesParts.join(' | ') || null]
       );
       console.log('✅ Job application created:', appId, 'for job:', jobId);
+
+      try {
+        const taskId = `task_webapp_${appId}`.slice(0, 120);
+        const roleLabel = jobTitle || 'role';
+        await client.query(
+          `INSERT INTO tasks (id, title, description, type, priority, status, assigned_to, contact_id, job_id, due_date, source, contact_name, created_at, updated_at)
+           VALUES ($1, $2, $3, 'application_review', 'high', 'pending', $4, $5, $6, NOW() + INTERVAL '4 hours', 'website', $7, NOW(), NOW())
+           ON CONFLICT (id) DO NOTHING`,
+          [
+            taskId,
+            `Review application: ${candidateName} → ${roleLabel}`,
+            `Applied via damerecruitment.co.uk
+Email: ${emailNorm}
+Phone: ${phone}${cvFile ? `
+CV: ${cvFile.fileName}` : ''}`,
+            jobConsultant,
+            actualCandidateId,
+            jobId,
+            candidateName,
+          ]
+        );
+        console.log('✅ Follow-up task created:', taskId);
+      } catch (e) {
+        console.warn('⚠️ Task creation skipped:', e.message);
+      }
     }
 
     // 4. Log activity

@@ -2,6 +2,20 @@
 
 import { useState, useRef } from 'react'
 import { CheckCircle2 } from 'lucide-react'
+import { LOCATIONS } from '@/lib/locations'
+
+const HEAD_OFFICE_PHONE = '0330 043 5011'
+const HEAD_OFFICE_PHONE_HREF = 'tel:+443300435011'
+
+function getSupportPhone(location: string): { phone: string; phoneHref: string } {
+  const locationLower = location.toLowerCase()
+  const match = LOCATIONS.find(
+    (l) => locationLower.includes(l.city.toLowerCase()) || locationLower.includes(l.slug)
+  )
+  return match
+    ? { phone: match.phone, phoneHref: match.phoneHref }
+    : { phone: HEAD_OFFICE_PHONE, phoneHref: HEAD_OFFICE_PHONE_HREF }
+}
 
 interface Job {
   id: string
@@ -20,6 +34,7 @@ interface JobApplyPanelProps {
 type FormStatus = 'idle' | 'submitting' | 'success' | 'error'
 
 export default function JobApplyPanel({ job }: JobApplyPanelProps) {
+  const supportPhone = getSupportPhone(job.location)
   const [showApplyForm, setShowApplyForm] = useState(false)
   const [fullName, setFullName] = useState('')
   const [email, setEmail] = useState('')
@@ -233,8 +248,8 @@ export default function JobApplyPanel({ job }: JobApplyPanelProps) {
           <div className="border-t border-neutral-light pt-4 mt-4">
             <p className="font-body text-charcoal/70 text-sm text-center">
               Need help? Call us on{' '}
-              <a href="tel:01162345678" className="text-primary-red hover:underline">
-                0116 234 5678
+              <a href={supportPhone.phoneHref} className="text-primary-red hover:underline">
+                {supportPhone.phone}
               </a>
             </p>
           </div>

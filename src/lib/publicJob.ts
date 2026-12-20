@@ -75,6 +75,25 @@ export async function fetchAllPublicJobs(): Promise<PublicJob[]> {
 }
 
 export function buildJobPostingJsonLd(job: PublicJob): Record<string, unknown> {
+  // Only advertise a salary when we actually have a figure. Emitting a 0 value
+  // (e.g. for "Competitive" rates) is flagged as invalid by Google's Rich Results test.
+  const hasSalary = job.payMin > 0 || job.payMax > 0
+  const baseSalary = hasSalary
+    ? {
+        baseSalary: {
+          '@type': 'MonetaryAmount',
+          currency: 'GBP',
+          value: {
+            '@type': 'QuantitativeValue',
+            ...(job.payMax > job.payMin
+              ? { minValue: job.payMin, maxValue: job.payMax }
+              : { value: job.payMin || job.payMax }),
+            unitText: job.rateType === 'per hour' ? 'HOUR' : 'YEAR',
+          },
+        },
+      }
+    : {}
+
   return {
     '@context': 'https://schema.org',
     '@type': 'JobPosting',
@@ -101,17 +120,7 @@ export function buildJobPostingJsonLd(job: PublicJob): Record<string, unknown> {
         addressCountry: 'GB',
       },
     },
-    baseSalary: {
-      '@type': 'MonetaryAmount',
-      currency: 'GBP',
-      value: {
-        '@type': 'QuantitativeValue',
-        ...(job.payMax > job.payMin
-          ? { minValue: job.payMin, maxValue: job.payMax }
-          : { value: job.payMin }),
-        unitText: job.rateType === 'per hour' ? 'HOUR' : 'YEAR',
-      },
-    },
+    ...baseSalary,
     validThrough: job.validThrough,
     employmentType: job.employmentType,
     datePosted: job.datePosted,

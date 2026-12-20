@@ -132,9 +132,9 @@ export default function EmployersPage() {
       <section className="py-16 bg-neutral-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-4xl mx-auto">
-            <h1 className="text-h1 md:text-h1-lg font-heading font-bold text-charcoal mb-6">
+            <h2 className="text-h1 md:text-h1-lg font-heading font-bold text-charcoal mb-6">
               Stop chasing agencies.<br />Start getting results.
-            </h1>
+            </h2>
             <p className="text-body-lg font-body text-charcoal/80 mb-8 max-w-prose mx-auto">
               East Midlands permanent recruitment specialists for manufacturing, engineering, and production. Quality candidates, honest briefs, transparent fees.
             </p>
