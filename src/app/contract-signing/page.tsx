@@ -11,6 +11,7 @@ interface ContractData {
   contractType: 'temp' | 'perm';
   status: string;
   sentDate: string;
+  contractText?: string | null;
   contractData: {
     type: 'temp' | 'perm';
     method?: 'buildup' | 'percentage';
@@ -24,6 +25,10 @@ interface ContractData {
     paymentTerms?: number;
     minimumFee?: number;
     exclusivityPeriod?: number;
+    feeTiers?: Array<{ maxSalary: number | null; percentage: number }>;
+    introductionPeriod?: number;
+    feeType?: 'percentage' | 'fixed';
+    fixedFee?: number;
   };
 }
 
@@ -213,9 +218,15 @@ export default function ContractSigningPage() {
                   </>
                 ) : (
                   <>
-                    <div><strong>Fee:</strong> {contractData.contractData.feePercentage}% of salary</div>
-                    <div><strong>Minimum Fee:</strong> £{contractData.contractData.minimumFee?.toLocaleString()}</div>
-                    <div><strong>Guarantee:</strong> {contractData.contractData.guaranteePeriod} days</div>
+                    {contractData.contractData.feeType === 'fixed' && contractData.contractData.fixedFee ? (
+                      <div><strong>Fee:</strong> Fixed £{contractData.contractData.fixedFee.toLocaleString('en-GB')} per hire</div>
+                    ) : (
+                      <>
+                        <div><strong>Fee:</strong> {contractData.contractData.feeTiers?.length ? 'Tiered % of first-year salary (see clause 5.2)' : `${contractData.contractData.feePercentage}% of salary`}</div>
+                        <div><strong>Minimum Fee:</strong> £{contractData.contractData.minimumFee?.toLocaleString('en-GB')}</div>
+                      </>
+                    )}
+                    <div><strong>{contractData.contractText ? 'Rebate period' : 'Guarantee'}:</strong> {contractData.contractData.guaranteePeriod} {contractData.contractText ? 'weeks' : 'days'}</div>
                   </>
                 )}
               </div>
@@ -227,6 +238,12 @@ export default function ContractSigningPage() {
                 {contractData.contractType === 'temp' ? 'Temporary Workers Supply Agreement' : 'Permanent Recruitment Agreement'}
               </h2>
               
+              {contractData.contractText ? (
+                <div className="whitespace-pre-wrap font-sans text-sm text-gray-800 leading-relaxed">
+                  {contractData.contractText.trim()}
+                </div>
+              ) : (
+              <>
               <p className="mb-4">
                 This Agreement is made on {new Date().toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' })}
               </p>
@@ -356,6 +373,8 @@ export default function ContractSigningPage() {
                     This Agreement shall be governed by and construed in accordance with English Law and both parties submit to the exclusive jurisdiction of the English Courts.
                   </p>
                 </>
+              )}
+              </>
               )}
             </div>
 

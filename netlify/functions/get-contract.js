@@ -17,6 +17,7 @@ async function getContractFromDatabase(contractId) {
         email,
         company,
         contract_terms,
+        contract_text,
         contract_status,
         contract_sent_date,
         contract_id
@@ -52,7 +53,10 @@ async function getContractFromDatabase(contractId) {
       contractType: contractTerms.type || 'temp',
       status: contact.contract_status || 'sent',
       sentDate: contact.contract_sent_date,
-      contractData: contractTerms
+      contractData: contractTerms,
+      // The exact agreement DameDesk generated (what the consultant previewed) —
+      // the signing page shows this so the client signs the real terms.
+      contractText: contact.contract_text || null
     };
     
   } catch (error) {
