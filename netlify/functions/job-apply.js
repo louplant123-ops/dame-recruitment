@@ -147,6 +147,34 @@ exports.handler = async (event) => {
       console.log('✨ New candidate created:', candidateId);
     }
 
+    // 1b. Privacy + lawful-basis records — distinct fields, never a generic
+    // blob. consent_basis is the lawful-basis label; data_processing_consent
+    // is the privacy-notice acknowledgement (timestamped + sourced);
+    // marketing_consent is explicit opt-in only — never implied by applying.
+    // Representation permission is a separate decision: an application is
+    // NOT right-to-represent.
+    const privacyAck = String(body.privacyAcknowledged) === 'true';
+    const marketingOptIn = String(body.marketingOptIn) === 'true';
+    if (privacyAck || marketingOptIn) {
+      try {
+        await client.query(
+          `UPDATE contacts SET
+             consent_basis = COALESCE(consent_basis, 'legitimate_interest'),
+             data_processing_consent = CASE WHEN $2 THEN 'granted' ELSE data_processing_consent END,
+             data_processing_consent_at = CASE WHEN $2 AND data_processing_consent IS DISTINCT FROM 'granted' THEN NOW() ELSE data_processing_consent_at END,
+             data_processing_consent_source = CASE WHEN $2 THEN 'website_job_apply' ELSE data_processing_consent_source END,
+             marketing_consent = CASE WHEN $3 THEN 'granted' ELSE marketing_consent END,
+             marketing_consent_at = CASE WHEN $3 AND marketing_consent IS DISTINCT FROM 'granted' THEN NOW() ELSE marketing_consent_at END,
+             updated_at = NOW()
+           WHERE id = $1`,
+          [actualCandidateId, privacyAck, marketingOptIn]
+        );
+        console.log('🔒 Privacy record:', { privacyAck, marketingOptIn });
+      } catch (e) {
+        console.warn('⚠️ Could not record privacy fields:', e.message);
+      }
+    }
+
     // 2. Save CV if uploaded (column is file_content — not "content" — per DameDesk schema)
     if (cvFile) {
       const docId = `DOC_${Date.now()}_${crypto.randomBytes(4).toString('hex')}`;

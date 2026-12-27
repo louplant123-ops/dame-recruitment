@@ -33,6 +33,28 @@ function buildWebsiteNote(contactData) {
   return lines.join('\n');
 }
 
+// Privacy-notice acknowledgement → the distinct GDPR record, kept separate
+// from the lawful-basis label (consent_basis) and from marketing/
+// representation permissions. First acknowledgement timestamp is preserved.
+async function recordPrivacyAck(client, contactId, contactData) {
+  if (!contactData.privacyAcknowledged) return;
+  try {
+    await client.query(
+      `UPDATE contacts SET
+         consent_basis = COALESCE(consent_basis, 'legitimate_interest'),
+         data_processing_consent = 'granted',
+         data_processing_consent_at = COALESCE(data_processing_consent_at, NOW()),
+         data_processing_consent_source = 'website_contact_form',
+         updated_at = NOW()
+       WHERE id = $1`,
+      [contactId]
+    );
+    console.log('🔒 Privacy acknowledgement recorded for contact:', contactId);
+  } catch (e) {
+    console.warn('⚠️ Could not record privacy acknowledgement:', e.message);
+  }
+}
+
 async function upsertExistingEmail(client, contactData) {
   const updateQuery = `
     UPDATE contacts
@@ -154,6 +176,7 @@ async function storeInDatabase(contactData) {
 
     const existingContact = await upsertExistingEmail(client, contactData);
     if (existingContact) {
+      await recordPrivacyAck(client, existingContact.id, contactData);
       await createEnquiryArtifacts(client, existingContact, contactData);
       console.log('ℹ️ Existing contact found by email, updated record:', existingContact);
       return existingContact;
@@ -191,6 +214,7 @@ async function storeInDatabase(contactData) {
     ];
 
     const result = await client.query(insertQuery, values);
+    await recordPrivacyAck(client, result.rows[0].id, contactData);
     await createEnquiryArtifacts(client, result.rows[0], contactData);
     
     console.log('✅ Contact stored in database:', result.rows[0]);
@@ -201,6 +225,7 @@ async function storeInDatabase(contactData) {
       console.warn('ℹ️ Duplicate email detected during insert, updating existing contact instead');
       const existingContact = await upsertExistingEmail(client, contactData);
       if (existingContact) {
+        await recordPrivacyAck(client, existingContact.id, contactData);
         await createEnquiryArtifacts(client, existingContact, contactData);
         console.log('✅ Existing contact updated after duplicate email conflict:', existingContact);
         return existingContact;

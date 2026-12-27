@@ -40,6 +40,8 @@ export default function JobApplyPanel({ job }: JobApplyPanelProps) {
   const [email, setEmail] = useState('')
   const [phone, setPhone] = useState('')
   const [workAuth, setWorkAuth] = useState('')
+  const [privacyAcknowledged, setPrivacyAcknowledged] = useState(false)
+  const [marketingOptIn, setMarketingOptIn] = useState(false)
   const [status, setStatus] = useState<FormStatus>('idle')
   const [errorMsg, setErrorMsg] = useState('')
   const cvRef = useRef<HTMLInputElement>(null)
@@ -57,6 +59,10 @@ export default function JobApplyPanel({ job }: JobApplyPanelProps) {
       setErrorMsg('This role requires the existing right to work in the UK. We are unable to progress applications that need visa sponsorship.')
       return
     }
+    if (!privacyAcknowledged) {
+      setErrorMsg('Please confirm you have read the privacy notice so we can process your application.')
+      return
+    }
     setStatus('submitting')
     setErrorMsg('')
 
@@ -68,6 +74,8 @@ export default function JobApplyPanel({ job }: JobApplyPanelProps) {
       fd.append('workAuth', workAuth)
       fd.append('jobId', job.id)
       fd.append('jobTitle', job.title)
+      fd.append('privacyAcknowledged', String(privacyAcknowledged))
+      fd.append('marketingOptIn', String(marketingOptIn))
       if (cvRef.current?.files?.[0]) {
         fd.append('cv', cvRef.current.files[0])
       }
@@ -227,6 +235,30 @@ export default function JobApplyPanel({ job }: JobApplyPanelProps) {
                   accept=".pdf,.doc,.docx"
                   className="w-full px-3 py-2 border border-neutral-light rounded-lg focus:outline-none focus:ring-2 focus:ring-primary-red focus:border-transparent"
                 />
+              </div>
+              <div className="flex items-start gap-2">
+                <input
+                  type="checkbox"
+                  id="applyPrivacy"
+                  checked={privacyAcknowledged}
+                  onChange={(e) => setPrivacyAcknowledged(e.target.checked)}
+                  className="mt-1 h-4 w-4 accent-primary-red"
+                />
+                <label htmlFor="applyPrivacy" className="font-body text-charcoal/70 text-sm">
+                  I have read the <a href="/privacy" className="text-primary-red hover:underline" target="_blank" rel="noreferrer">privacy notice</a> and agree to Dame Recruitment processing my details to progress this application. *
+                </label>
+              </div>
+              <div className="flex items-start gap-2">
+                <input
+                  type="checkbox"
+                  id="applyMarketing"
+                  checked={marketingOptIn}
+                  onChange={(e) => setMarketingOptIn(e.target.checked)}
+                  className="mt-1 h-4 w-4 accent-primary-red"
+                />
+                <label htmlFor="applyMarketing" className="font-body text-charcoal/70 text-sm">
+                  Keep me updated about similar roles by email (optional — you can opt out any time).
+                </label>
               </div>
               <button
                 type="button"

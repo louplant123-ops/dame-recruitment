@@ -12,6 +12,7 @@ export default function ContactPage() {
     email: '',
     message: '',
     inquiryType: 'general', // Default to general inquiry
+    privacyAcknowledged: false,
     // Honeypot field - should remain empty
     website: ''
   })
@@ -30,6 +31,7 @@ export default function ContactPage() {
     if (!formData.email.trim()) newErrors.email = 'Email is required'
     if (formData.email && !/\S+@\S+\.\S+/.test(formData.email)) newErrors.email = 'Invalid email format'
     if (!formData.message.trim()) newErrors.message = 'Message is required'
+    if (!formData.privacyAcknowledged) newErrors.privacy = 'Please confirm you have read the privacy notice'
     
     // Honeypot check - if filled, it's likely spam
     if (formData.website) {
@@ -64,7 +66,7 @@ export default function ContactPage() {
         const result = await response.json();
         console.log('✅ Contact form submitted successfully:', result);
         setFormState('success')
-        setFormData({ name: '', company: '', email: '', message: '', inquiryType: 'general', website: '' })
+        setFormData({ name: '', company: '', email: '', message: '', inquiryType: 'general', privacyAcknowledged: false, website: '' })
       } else {
         const errorText = await response.text();
         console.error('❌ Contact form submission failed:', response.status, errorText);
@@ -76,7 +78,7 @@ export default function ContactPage() {
     }
   }
 
-  const updateFormData = (field: string, value: string) => {
+  const updateFormData = (field: string, value: string | boolean) => {
     setFormData(prev => ({ ...prev, [field]: value }))
     // Clear error when user starts typing
     if (errors[field]) {
@@ -387,7 +389,26 @@ export default function ContactPage() {
                       </p>
                     )}
                   </div>
-                  
+
+                  <div className="flex items-start gap-2">
+                    <input
+                      type="checkbox"
+                      id="contactPrivacy"
+                      checked={formData.privacyAcknowledged}
+                      onChange={(e) => updateFormData('privacyAcknowledged', e.target.checked)}
+                      className="mt-1 h-4 w-4 accent-primary-red"
+                      aria-describedby={errors.privacy ? 'privacy-error' : undefined}
+                    />
+                    <label htmlFor="contactPrivacy" className="font-body text-charcoal/70 text-sm">
+                      I have read the <a href="/privacy" className="text-primary-red hover:underline" target="_blank" rel="noreferrer">privacy notice</a> and agree to Dame Recruitment processing my details to respond to this enquiry. *
+                    </label>
+                  </div>
+                  {errors.privacy && (
+                    <p id="privacy-error" className="text-sm text-red-600" role="alert">
+                      {errors.privacy}
+                    </p>
+                  )}
+
                   <button
                     type="submit"
                     disabled={formState === 'submitting'}

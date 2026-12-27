@@ -127,12 +127,15 @@ exports.handler = async (event, context) => {
 
     // Permission-to-represent consent (only meaningful on the tokenised flow).
     const rightToRepresent = body.rightToRepresent === 'true' || body.rightToRepresent === true;
-    
+    // Privacy-notice acknowledgement (the required terms/privacy checkbox).
+    const privacyAcknowledged = body.privacyAcknowledged === 'true' || body.privacyAcknowledged === true;
+
     // Create registration data with ALL fields
     const registrationData = {
       candidateId: candidateId, // The actual candidate ID to update
       isUpdate: !!candidateId, // Flag to indicate this is updating an existing candidate
       rightToRepresent, // Candidate authorised us to represent/market them
+      privacyAcknowledged,
       timestamp: new Date().toISOString(),
       firstName: body.firstName,
       lastName: body.lastName,
@@ -683,6 +686,25 @@ async function forwardToDameDesk(registrationData, cvFileData, candidateId) {
         }
       }
 
+      // Privacy-notice acknowledgement — the distinct GDPR record, separate
+      // from lawful basis (consent_basis) and from RtR (UPDATE path).
+      if (result.rowCount > 0 && registrationData.privacyAcknowledged) {
+        try {
+          await client.query(`
+            UPDATE contacts
+               SET consent_basis = COALESCE(consent_basis, 'legitimate_interest'),
+                   data_processing_consent = 'granted',
+                   data_processing_consent_at = COALESCE(data_processing_consent_at, NOW()),
+                   data_processing_consent_source = 'website_registration',
+                   updated_at = NOW()
+             WHERE id = $1
+          `, [candidateId]);
+          console.log('🔒 Privacy acknowledgement recorded for candidate:', candidateId);
+        } catch (paErr) {
+          console.warn('⚠️ Could not record privacy acknowledgement:', paErr.message);
+        }
+      }
+
       // Also create/update registration record in candidate_registrations table
       if (result.rowCount > 0) {
         await client.query(`
@@ -967,6 +989,24 @@ async function forwardToDameDesk(registrationData, cvFileData, candidateId) {
             console.log('✅ Permission to represent recorded for new candidate:', newCandidateId);
           } catch (rtrErr) {
             console.warn('⚠️ Could not record permission to represent:', rtrErr.message);
+          }
+        }
+
+        // Privacy-notice acknowledgement (INSERT path).
+        if (registrationData.privacyAcknowledged) {
+          try {
+            await client.query(`
+              UPDATE contacts
+                 SET consent_basis = COALESCE(consent_basis, 'legitimate_interest'),
+                     data_processing_consent = 'granted',
+                     data_processing_consent_at = COALESCE(data_processing_consent_at, NOW()),
+                     data_processing_consent_source = 'website_registration',
+                     updated_at = NOW()
+               WHERE id = $1
+            `, [newCandidateId]);
+            console.log('🔒 Privacy acknowledgement recorded for new candidate:', newCandidateId);
+          } catch (paErr) {
+            console.warn('⚠️ Could not record privacy acknowledgement:', paErr.message);
           }
         }
 

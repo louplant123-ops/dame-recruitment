@@ -352,6 +352,7 @@ maxTravelDistance: '10',
         formDataToSend.append('currentStartDate', formData.currentStartDate);
         formDataToSend.append('employmentHistory', JSON.stringify(formData.employmentHistory));
         formDataToSend.append('source', 'website_registration');
+        formDataToSend.append('privacyAcknowledged', String(formData.terms));
         
         // Add candidate ID if this is updating an existing candidate
         if (formData.candidateId) {
