@@ -56,6 +56,7 @@ exports.handler = async (event) => {
     };
   }
 
+  let client = null;
   try {
     console.log('📝 Job application received');
 
@@ -95,9 +96,13 @@ exports.handler = async (event) => {
       };
     }
 
-    const client = getDbClient();
+    client = getDbClient();
     await client.connect();
     console.log('✅ DB connected');
+    // All writes in one transaction — a mid-flight failure must not leave a
+    // half-written application (contact created, no job_applications row, no
+    // review task → the applicant would silently vanish).
+    await client.query('BEGIN');
 
     // 1. Create or find candidate contact
     const candidateId = `CAND_${Date.now()}_${Math.random().toString(36).substr(2, 9)}`;
@@ -251,6 +256,7 @@ CV: ${cvFile.fileName}` : ''}`,
       ]
     );
 
+    await client.query('COMMIT');
     await client.end();
     console.log('✅ Job application processed successfully');
 
@@ -265,6 +271,10 @@ CV: ${cvFile.fileName}` : ''}`,
     };
   } catch (error) {
     console.error('❌ Job application error:', error);
+    if (client) {
+      await client.query('ROLLBACK').catch(() => {});
+      await client.end().catch(() => {});
+    }
     return {
       statusCode: 500,
       headers: { ...corsHeaders(), 'Content-Type': 'application/json' },
