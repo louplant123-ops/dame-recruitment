@@ -1,5 +1,15 @@
 const { Client } = require('pg');
 
+function dbSslConfig() {
+  const ca = process.env.PG_CA_CERT;
+  if (ca && ca.includes('BEGIN CERTIFICATE')) {
+    return { ca, rejectUnauthorized: true };
+  }
+  console.warn('PG_CA_CERT not set — TLS without certificate verification');
+  return { rejectUnauthorized: false };
+}
+
+
 /**
  * pg-connection-string can crash if both URL parse attempts fail: it leaves `result`
  * undefined then reads `result.searchParams`. That happens when DATABASE_URL is malformed.
@@ -37,7 +47,7 @@ function getDbClient() {
   if (useConnectionString) {
     return new Client({
       connectionString: databaseUrl,
-      ssl: { rejectUnauthorized: false },
+      ssl: dbSslConfig(),
     });
   }
 
@@ -47,7 +57,7 @@ function getDbClient() {
   const user = process.env.DB_USER || process.env.PGUSER;
   const password = process.env.DB_PASSWORD || process.env.PGPASSWORD;
 
-  if (!host || !password) {
+  if (!host || !user || !password) {
     throw new Error('Database configuration missing. Set DATABASE_URL or DB_HOST/DB_USER/DB_PASSWORD environment variables.');
   }
 
@@ -55,9 +65,9 @@ function getDbClient() {
     host,
     port: port ? Number(port) : 25060,
     database: database || 'defaultdb',
-    user: user || 'doadmin',
+    user,
     password,
-    ssl: { rejectUnauthorized: false },
+    ssl: dbSslConfig(),
   });
 }
 

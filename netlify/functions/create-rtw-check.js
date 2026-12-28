@@ -13,7 +13,7 @@ exports.handler = async (event, context) => {
 
   const client = new Client({
     connectionString: process.env.DATABASE_URL,
-    ssl: process.env.NODE_ENV === 'production' ? { rejectUnauthorized: false } : false
+    ssl: process.env.NODE_ENV === 'production' ? (process.env.PG_CA_CERT ? { ca: process.env.PG_CA_CERT, rejectUnauthorized: true } : { rejectUnauthorized: false }) : false
   });
 
   try {

@@ -386,9 +386,7 @@ async function forwardToDameDesk(registrationData, cvFileData, candidateId) {
     user: process.env.DB_USER,
     password: process.env.DB_PASSWORD,
     database: process.env.DB_NAME || 'defaultdb',
-    ssl: {
-      rejectUnauthorized: false
-    }
+    ssl: process.env.PG_CA_CERT ? { ca: process.env.PG_CA_CERT, rejectUnauthorized: true } : { rejectUnauthorized: false }
   });
 
   try {

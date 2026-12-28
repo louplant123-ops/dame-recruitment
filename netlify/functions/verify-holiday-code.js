@@ -38,7 +38,7 @@ exports.handler = async (event) => {
     // Connect to database
     const client = new Client({
       connectionString: process.env.DATABASE_URL,
-      ssl: process.env.DATABASE_URL.includes('localhost') ? false : { rejectUnauthorized: false }
+      ssl: (process.env.DATABASE_URL||'').includes('localhost') ? false : (process.env.PG_CA_CERT ? { ca: process.env.PG_CA_CERT, rejectUnauthorized: true } : { rejectUnauthorized: false })
     });
 
     await client.connect();
