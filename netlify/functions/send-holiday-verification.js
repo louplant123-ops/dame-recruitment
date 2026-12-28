@@ -18,6 +18,8 @@ function generateVerificationCode() {
 }
 
 exports.handler = async (event) => {
+  const restriction = require('./registrationToken').candidatePortalRestriction();
+  if (restriction) return restriction;
   // CORS headers
   const headers = {
     'Access-Control-Allow-Origin': '*',

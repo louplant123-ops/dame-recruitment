@@ -35,6 +35,8 @@ async function parseMultipart(event) {
 }
 
 exports.handler = async (event) => {
+  const restriction = require('./registrationToken').candidatePortalRestriction();
+  if (restriction) return restriction;
   // CORS preflight
   if (event.httpMethod === 'OPTIONS') {
     return { statusCode: 200, headers: corsHeaders(), body: '' };

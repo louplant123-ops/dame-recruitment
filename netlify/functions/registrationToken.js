@@ -68,4 +68,16 @@ async function resolveRegistrationToken(token) {
   return { contactId: data.contactId };
 }
 
-module.exports = { verifyRegistrationToken, resolveRegistrationToken, REGISTRATION_TOKEN_TYPE };
+function candidatePortalRestriction() {
+  return {
+    statusCode: 503,
+    headers: { 'Content-Type': 'application/json', 'Cache-Control': 'no-store' },
+    body: JSON.stringify({
+      success: false,
+      code: 'CANDIDATE_SERVICES_UNAVAILABLE',
+      error: 'Candidate registration services are temporarily unavailable. Please use the contact details on this website.'
+    })
+  };
+}
+
+module.exports = { verifyRegistrationToken, resolveRegistrationToken, REGISTRATION_TOKEN_TYPE, candidatePortalRestriction };

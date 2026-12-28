@@ -34,6 +34,8 @@ function extractKeyFromUrl(url) {
 }
 
 exports.handler = async (event) => {
+  const restriction = require('./registrationToken').candidatePortalRestriction();
+  if (restriction) return restriction;
   if (event.httpMethod === 'OPTIONS') {
     return { statusCode: 204, headers: corsHeaders, body: '' };
   }

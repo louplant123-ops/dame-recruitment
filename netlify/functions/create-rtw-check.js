@@ -1,6 +1,8 @@
 const { Client } = require('pg');
 
 exports.handler = async (event, context) => {
+  const restriction = require('./registrationToken').candidatePortalRestriction();
+  if (restriction) return restriction;
   // Only allow POST requests
   if (event.httpMethod !== 'POST') {
     return {

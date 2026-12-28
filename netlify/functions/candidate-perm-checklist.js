@@ -19,6 +19,8 @@ const DEFAULT_STEPS = [
 ];
 
 exports.handler = async (event) => {
+  const restriction = require('./registrationToken').candidatePortalRestriction();
+  if (restriction) return restriction;
   if (event.httpMethod === 'OPTIONS') return preflight();
 
   const contactId = await validateSession(event.headers?.authorization);

@@ -1,5 +1,7 @@
 // Parse CV and return structured data for form auto-fill
 exports.handler = async (event) => {
+  const restriction = require('./registrationToken').candidatePortalRestriction();
+  if (restriction) return restriction;
   // Only allow POST
   if (event.httpMethod !== 'POST') {
     return {

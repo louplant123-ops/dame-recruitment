@@ -11,6 +11,8 @@ const RAILWAY_URL = process.env.RAILWAY_BACKEND_URL || 'https://damedesk-product
 const SERVER_API_KEY = process.env.SERVER_API_KEY || '';
 
 exports.handler = async (event) => {
+  const restriction = require('./registrationToken').candidatePortalRestriction();
+  if (restriction) return restriction;
   if (event.httpMethod === 'OPTIONS') return preflight();
 
   const contactId = await validateSession(event.headers?.authorization);

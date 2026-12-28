@@ -11,6 +11,8 @@ const CORS_HEADERS = {
 };
 
 exports.handler = async (event, context) => {
+  const restriction = require('./registrationToken').candidatePortalRestriction();
+  if (restriction) return restriction;
   if (event.httpMethod === 'OPTIONS') {
     return { statusCode: 200, headers: CORS_HEADERS, body: '' };
   }

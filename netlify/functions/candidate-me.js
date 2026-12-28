@@ -9,6 +9,8 @@ const { getDbClient } = require('./db');
 const { validateSession, unauthorised, preflight, jsonResponse } = require('./candidate-auth');
 
 exports.handler = async (event) => {
+  const restriction = require('./registrationToken').candidatePortalRestriction();
+  if (restriction) return restriction;
   if (event.httpMethod === 'OPTIONS') return preflight();
   if (event.httpMethod !== 'GET') return jsonResponse(405, { error: 'Method not allowed' });
 
